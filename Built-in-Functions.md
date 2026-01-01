@@ -1,0 +1,212 @@
+# Built-in Functions
+
+## Math Functions
+
+### ABS(n)
+Returns the absolute value.
+```basic
+PRINT ABS(-5)      ' Output: 5
+PRINT ABS(3)       ' Output: 3
+```
+
+### INT(n)
+Returns the integer part (truncates toward zero).
+```basic
+PRINT INT(3.7)     ' Output: 3
+PRINT INT(-3.7)    ' Output: -3
+```
+
+### SGN(n)
+Returns the sign: -1, 0, or 1.
+```basic
+PRINT SGN(-5)      ' Output: -1
+PRINT SGN(0)       ' Output: 0
+PRINT SGN(5)       ' Output: 1
+```
+
+### SQR(n)
+Returns the square root.
+```basic
+PRINT SQR(16)      ' Output: 4
+PRINT SQR(2)       ' Output: 1.414...
+```
+
+### RND(n)
+Returns a random integer from 0 to n-1.
+```basic
+PRINT RND(10)      ' Output: 0-9
+PRINT RND(100)     ' Output: 0-99
+
+' Random number between 1 and 6 (dice roll)
+LET dice$ = RND(6) + 1
+```
+
+### SIN(n), COS(n), TAN(n)
+Trigonometric functions (radians).
+```basic
+LET PI# = 3.14159
+PRINT SIN(PI# / 2)  ' Output: 1
+PRINT COS(0)        ' Output: 1
+PRINT TAN(PI# / 4)  ' Output: ~1
+```
+
+### LOG(n)
+Natural logarithm (base e).
+```basic
+PRINT LOG(2.718)    ' Output: ~1
+```
+
+### EXP(n)
+Exponential (e^n).
+```basic
+PRINT EXP(1)        ' Output: 2.718...
+PRINT EXP(0)        ' Output: 1
+```
+
+## String Functions
+
+### LEN(s$)
+Returns string length.
+```basic
+PRINT LEN("Hello")  ' Output: 5
+PRINT LEN("")       ' Output: 0
+```
+
+### LEFT$(s$, n)
+Returns first n characters.
+```basic
+PRINT LEFT$("Hello World", 5)  ' Output: Hello
+```
+
+### RIGHT$(s$, n)
+Returns last n characters.
+```basic
+PRINT RIGHT$("Hello World", 5) ' Output: World
+```
+
+### MID$(s$, start) or MID$(s$, start, length)
+Returns substring starting at position (1-based).
+```basic
+PRINT MID$("Hello World", 7)     ' Output: World
+PRINT MID$("Hello World", 7, 3)  ' Output: Wor
+PRINT MID$("Hello World", 1, 5)  ' Output: Hello
+```
+
+### CHR$(n)
+Returns character for ASCII code.
+```basic
+PRINT CHR$(65)      ' Output: A
+PRINT CHR$(10)      ' Output: (newline)
+```
+
+### ASC(s$)
+Returns ASCII code of first character.
+```basic
+PRINT ASC("A")      ' Output: 65
+PRINT ASC("Hello")  ' Output: 72 (H)
+```
+
+### STR$(n)
+Converts number to string.
+```basic
+LET s$ = STR$(42)
+PRINT "Value: " + s$  ' Output: Value: 42
+```
+
+### VAL(s$)
+Converts string to number.
+```basic
+LET n$ = VAL("42")
+PRINT n$ + 8        ' Output: 50
+```
+
+### UCASE$(s$)
+Converts to uppercase.
+```basic
+PRINT UCASE$("Hello")  ' Output: HELLO
+```
+
+### LCASE$(s$)
+Converts to lowercase.
+```basic
+PRINT LCASE$("Hello")  ' Output: hello
+```
+
+### INSTR(s$, search$) or INSTR(start, s$, search$)
+Finds position of substring (1-based, 0 if not found).
+```basic
+PRINT INSTR("Hello World", "World")    ' Output: 7
+PRINT INSTR("Hello World", "xyz")      ' Output: 0
+PRINT INSTR(8, "Hello World", "o")     ' Output: 8
+```
+
+## Array Functions
+
+### LEN(array$())
+Returns number of elements in array.
+```basic
+DIM items$
+items$(0) = "a"
+items$(1) = "b"
+items$(2) = "c"
+PRINT LEN(items$())  ' Output: 3
+```
+
+### HASKEY(array$(key))
+Returns 1 if key exists, 0 otherwise.
+```basic
+DIM data$
+data$("name") = "Alice"
+
+PRINT HASKEY(data$("name"))   ' Output: 1
+PRINT HASKEY(data$("age"))    ' Output: 0
+```
+
+## Input Functions
+
+### INKEY
+Returns current key press (non-blocking). Returns 0 if no key pressed.
+```basic
+[loop]
+    LET k$ = INKEY
+    IF k$ = 0 THEN GOTO [loop]
+    IF k$ = KEY_ESC# THEN END
+    PRINT "Key code: "; k$
+    GOTO [loop]
+```
+
+Special keys return values > 256:
+- Arrow keys: KEY_UP#, KEY_DOWN#, KEY_LEFT#, KEY_RIGHT#
+- Function keys: KEY_F1# through KEY_F12#
+
+### MOUSEX, MOUSEY
+Returns mouse cursor position.
+```basic
+SCREEN 12
+[loop]
+    LOCATE 1, 1
+    PRINT "X:"; MOUSEX; " Y:"; MOUSEY; "   "
+    GOTO [loop]
+```
+
+### MOUSEB
+Returns mouse button state (bitmask).
+```basic
+' MOUSE_LEFT# = 1, MOUSE_RIGHT# = 2, MOUSE_MIDDLE# = 4
+LET buttons$ = MOUSEB
+IF buttons$ AND MOUSE_LEFT# THEN PRINT "Left clicked"
+IF buttons$ AND MOUSE_RIGHT# THEN PRINT "Right clicked"
+```
+
+## Logical Values
+
+### TRUE, FALSE
+Boolean constants.
+```basic
+LET gameOver$ = FALSE
+
+WHILE NOT gameOver$
+    ' game loop
+    IF lives$ = 0 THEN gameOver$ = TRUE
+WEND
+```
