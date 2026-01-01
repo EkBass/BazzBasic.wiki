@@ -24,16 +24,17 @@ LET x$ = 10, y$ = 20     ' With values
 LET name$, count$ = 5    ' name$ = 0, count$ = 5
 ```
 
+
 ### FOR and INPUT
 
-When a variable is introduced with a FOR...NEXT or INPUT command, it does not need to be initialized with LET.
+When a variable is introduced with a `FOR...NEXT` or `INPUT` command, it does not need to be initialized with `LET`:
 
 ```basic
-REM Ok to use
-INPUT "What is your name?", A$
+REM Ok to use without prior LET
+INPUT "What is your name? ", name$
 
-FOR I$ = 1 to 10
-    PRINT I$
+FOR i$ = 1 TO 10
+    PRINT i$
 NEXT
 ```
 
