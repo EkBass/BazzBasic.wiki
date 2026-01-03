@@ -209,6 +209,50 @@ END
     RETURN
 ```
 
+### Variables as jump pointers
+
+```basic
+LET foo$ = "[start]"
+LET bar# = "[jump]"
+GOTO foo$
+
+PRINT "Line we never see".
+
+[start]
+PRINT "[start]"
+GOSUB bar#
+
+PRINT "Ending line"
+END 
+
+[jump]
+PRINT "[jump]"
+RETURN
+```
+
+
+### Using Key Constants
+
+```basic
+[game_loop]
+    LET key$ = INKEY
+    
+    IF key$ = KEY_ESC# THEN END
+    IF key$ = KEY_UP# THEN y$ = y$ - 1
+    IF key$ = KEY_DOWN# THEN y$ = y$ + 1
+    IF key$ = KEY_LEFT# THEN x$ = x$ - 1
+    IF key$ = KEY_RIGHT# THEN x$ = x$ + 1
+    IF key$ = KEY_SPACE# THEN GOSUB [fire]
+    
+    GOTO [game_loop]
+```
+
+```batch
+[start]
+[jump]
+Ending line
+```
+
 ## END Statement
 
 Terminates program execution:
