@@ -143,4 +143,4 @@ END IF
 PRINT x$                 ' Output: 10 (x$ is still accessible)
 ```
 
-Exception: Function parameters are local to the function. See [[User-Defined Functions]].
+Exception: User defined function parameters are local to the function. See [[User-Defined Functions]].
