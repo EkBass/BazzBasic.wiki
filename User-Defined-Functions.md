@@ -104,34 +104,46 @@ NEXT
 
 ## Local Scope
 
-Parameters are local to the function. They don't affect global variables:
+## Scope
+
+**Global Scope (Main Program):**
 
 ```basic
-LET x$ = 100
-
-DEF FN test(x$)
-    x$ = x$ * 2
-    RETURN x$
-END DEF
-
-PRINT FN test(5)    ' Output: 10
-PRINT x$            ' Output: 100 (unchanged)
+IF 1 = 1 THEN
+    LET x$ = 10
+END IF
+PRINT x$                 ' Output: 10 (x$ is still accessible)
 ```
 
+**Function Scope:**
+
+User-defined functions have their own local scope that is completely isolated from the main program:
+
+- Function parameters are local to the function
+- Variables declared with `LET` inside a function are local to that function  
+- Functions **cannot** access or modify global variables from the main program
+- Parameters are passed **by value** - changes to parameters don't affect the original variables
 ```basic
-' Variables declared inside function, neet LET too
-' Params, as a$ here are initialized automatically
-LET x$ = 100
+LET b$ = 100              ' Global variable
 
-DEF FN test(a$)
-	LET b$ = 2
-    a$ = a$ * b$
-    RETURN a$
+DEF FN test(a$)           ' Parameter a$ is local
+    LET b$ = 2            ' Local b$ (separate from global b$)
+    a$ = a$ * b$          ' Uses local a$ (100) and local b$ (2)
+    RETURN a$             ' Returns 200
 END DEF
 
-PRINT FN test(5)    ' Output: 10
-PRINT x$            ' Output: 100 (unchanged)
+PRINT FN test(b$)         ' Passes value 100, outputs: 200
+PRINT b$                  ' Global b$ unchanged, outputs: 100
 ```
+
+**In this example:**
+- The global `b$` has value 100
+- When calling `FN test(b$)`, the **value** 100 is passed to parameter `a$`
+- Inside the function, a new **local** variable `b$` is created with value 2
+- The local `b$` is completely separate from the global `b$`
+- The function calculates `a$ * b$` = 100 × 2 = 200
+- The global `b$` remains unchanged at 100
+
 
 ## Labels Inside Functions
 
