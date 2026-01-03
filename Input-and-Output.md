@@ -35,7 +35,7 @@ PRINT "X="; 10; " Y="; 20
 ```basic
 PRINT 2 + 2
 PRINT "Result: "; 10 * 5
-PRINT "Name: "; UCASE$("alice")
+PRINT "Name: "; UCASE("alice")
 ```
 
 ### Empty Line
@@ -65,6 +65,7 @@ PRINT "Line 1\nLine 2"
 ```batch
 
 Line 1
+
 Line 2
 ```
 
@@ -101,6 +102,7 @@ Invalid: \x keeps backslash
 ## INPUT Statement
 
 Read user input into a variable.
+INPUT can declare variable just as LET
 
 ### Basic Input
 
@@ -142,21 +144,6 @@ Non-blocking keyboard check. Returns 0 if no key pressed.
     GOTO [loop]
 ```
 
-### Using Key Constants
-
-```basic
-[game_loop]
-    LET key$ = INKEY
-    
-    IF key$ = KEY_ESC# THEN END
-    IF key$ = KEY_UP# THEN y$ = y$ - 1
-    IF key$ = KEY_DOWN# THEN y$ = y$ + 1
-    IF key$ = KEY_LEFT# THEN x$ = x$ - 1
-    IF key$ = KEY_RIGHT# THEN x$ = x$ + 1
-    IF key$ = KEY_SPACE# THEN GOSUB [fire]
-    
-    GOTO [game_loop]
-```
 
 ### Key Code Reference
 
@@ -183,7 +170,7 @@ Non-blocking keyboard check. Returns 0 if no key pressed.
 | KEY_PGDN# | 337 | Page Down |
 | KEY_F1# - KEY_F12# | 315-324, 389-390 | Function keys |
 
-## Mouse Input
+## Mouse Input (not aded yet)
 
 ### Mouse Position
 
@@ -221,6 +208,7 @@ END IF
 ### CLS - Clear Screen
 
 ```basic
+PRINT "Stuff on screen"
 CLS
 PRINT "Fresh screen!"
 ```
@@ -268,7 +256,7 @@ Color values (0-15):
 | 14 | Yellow |
 | 15 | White |
 
-### SCREEN - Set Mode
+### SCREEN - Set Mode (not yet added)
 
 BazzBasic supports the same screen modes as FreeBASIC:
 
