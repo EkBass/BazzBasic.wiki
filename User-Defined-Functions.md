@@ -221,20 +221,6 @@ END DEF
 PRINT FN distance(0, 0, 3, 4)   ' Output: 5
 ```
 
-### String Repeat
-
-```basic
-DEF FN repeat(s$, times$)
-    LET result$ = ""
-    FOR i$ = 1 TO times$
-        result$ = result$ + s$
-    NEXT
-    RETURN result$
-END DEF
-
-PRINT FN repeat("*", 10)    ' Output: **********
-PRINT FN repeat("ab", 3)    ' Output: ababab
-```
 
 ### Is Even/Odd
 
