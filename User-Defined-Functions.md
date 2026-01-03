@@ -118,6 +118,21 @@ PRINT FN test(5)    ' Output: 10
 PRINT x$            ' Output: 100 (unchanged)
 ```
 
+```basic
+' Variables declared inside function, neet LET too
+' Params, as a$ here are initialized automatically
+LET x$ = 100
+
+DEF FN test(a$)
+	LET b$ = 2
+    a$ = a$ * b$
+    RETURN a$
+END DEF
+
+PRINT FN test(5)    ' Output: 10
+PRINT x$            ' Output: 100 (unchanged)
+```
+
 ## Labels Inside Functions
 
 Functions can have local labels for GOTO/GOSUB:
