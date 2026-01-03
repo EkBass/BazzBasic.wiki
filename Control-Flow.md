@@ -236,7 +236,7 @@ RETURN
 Ending line
 ```
 
-### Using Key Constants
+## Using Key Constants
 
 ```basic
 [game_loop]
