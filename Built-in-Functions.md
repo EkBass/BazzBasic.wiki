@@ -16,6 +16,15 @@ PRINT INT(3.7)     ' Output: 3
 PRINT INT(-3.7)    ' Output: -3
 ```
 
+### CINT(n)
+Returns the integer nearest in magnitude to expr.
+```basic
+PRINT CINT(3.7)     ' Output: 4
+PRINT CINT(3.3)		' Output 3
+PRINT CINT(-3.7)    ' Output: -4
+```
+
+
 ### SGN(n)
 Returns the sign: -1, 0, or 1.
 ```basic
