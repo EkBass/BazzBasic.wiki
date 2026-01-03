@@ -9,12 +9,6 @@ PRINT ABS(-5)      ' Output: 5
 PRINT ABS(3)       ' Output: 3
 ```
 
-### INT(n)
-Returns the integer part (truncates toward zero).
-```basic
-PRINT INT(3.7)     ' Output: 3
-PRINT INT(-3.7)    ' Output: -3
-```
 
 ### CINT(n)
 Returns the integer nearest in magnitude to expr.
@@ -25,20 +19,28 @@ PRINT CINT(-3.7)    ' Output: -4
 ```
 
 
-### SGN(n)
-Returns the sign: -1, 0, or 1.
+### EXP(n)
+Exponential (e^n).
 ```basic
-PRINT SGN(-5)      ' Output: -1
-PRINT SGN(0)       ' Output: 0
-PRINT SGN(5)       ' Output: 1
+PRINT EXP(1)        ' Output: 2.718...
+PRINT EXP(0)        ' Output: 1
 ```
 
-### SQR(n)
-Returns the square root.
+
+### INT(n)
+Returns the integer part (truncates toward zero).
 ```basic
-PRINT SQR(16)      ' Output: 4
-PRINT SQR(2)       ' Output: 1.414...
+PRINT INT(3.7)     ' Output: 3
+PRINT INT(-3.7)    ' Output: -3
 ```
+
+
+### LOG(n)
+Natural logarithm (base e).
+```basic
+PRINT LOG(2.718)    ' Output: 0.999896315728952
+```
+
 
 ### RND(n)
 Returns a random integer from 0 to n-1.
@@ -50,63 +52,36 @@ PRINT RND(100)     ' Output: 0-99
 LET dice$ = RND(6) + 1
 ```
 
+
+### SGN(n)
+Returns the sign: -1, 0, or 1.
+```basic
+PRINT SGN(-5)      ' Output: -1
+PRINT SGN(0)       ' Output: 0
+PRINT SGN(5)       ' Output: 1
+```
+
+
+### SQR(n)
+Returns the square root.
+```basic
+PRINT SQR(16)      ' Output: 4
+PRINT SQR(2)       ' Output: 1.414...
+```
+
+
 ### SIN(n), COS(n), TAN(n)
 Trigonometric functions (radians).
 ```basic
 LET PI# = 3.14159
-PRINT SIN(PI# / 2)  ' Output: 1
+PRINT SIN(PI# / 2)  ' Output: 0.9999999999991198
 PRINT COS(0)        ' Output: 1
-PRINT TAN(PI# / 4)  ' Output: ~1
+PRINT TAN(PI# / 4)  ' Output: 0.9999986732059836
 ```
 
-### LOG(n)
-Natural logarithm (base e).
-```basic
-PRINT LOG(2.718)    ' Output: ~1
-```
-
-### EXP(n)
-Exponential (e^n).
-```basic
-PRINT EXP(1)        ' Output: 2.718...
-PRINT EXP(0)        ' Output: 1
-```
 
 ## String Functions
 
-### LEN(s$)
-Returns string length.
-```basic
-PRINT LEN("Hello")  ' Output: 5
-PRINT LEN("")       ' Output: 0
-```
-
-### LEFT$(s$, n)
-Returns first n characters.
-```basic
-PRINT LEFT$("Hello World", 5)  ' Output: Hello
-```
-
-### RIGHT$(s$, n)
-Returns last n characters.
-```basic
-PRINT RIGHT$("Hello World", 5) ' Output: World
-```
-
-### MID$(s$, start) or MID$(s$, start, length)
-Returns substring starting at position (1-based).
-```basic
-PRINT MID$("Hello World", 7)     ' Output: World
-PRINT MID$("Hello World", 7, 3)  ' Output: Wor
-PRINT MID$("Hello World", 1, 5)  ' Output: Hello
-```
-
-### CHR$(n)
-Returns character for ASCII code.
-```basic
-PRINT CHR$(65)      ' Output: A
-PRINT CHR$(10)      ' Output: (newline)
-```
 
 ### ASC(s$)
 Returns ASCII code of first character.
@@ -115,31 +90,14 @@ PRINT ASC("A")      ' Output: 65
 PRINT ASC("Hello")  ' Output: 72 (H)
 ```
 
-### STR$(n)
-Converts number to string.
+
+### CHR(n)
+Returns character for ASCII code.
 ```basic
-LET s$ = STR$(42)
-PRINT "Value: " + s$  ' Output: Value: 42
+PRINT CHR$(65)      ' Output: A
+PRINT CHR$(10)      ' Output: (newline)
 ```
 
-### VAL(s$)
-Converts string to number.
-```basic
-LET n$ = VAL("42")
-PRINT n$ + 8        ' Output: 50
-```
-
-### UCASE$(s$)
-Converts to uppercase.
-```basic
-PRINT UCASE$("Hello")  ' Output: HELLO
-```
-
-### LCASE$(s$)
-Converts to lowercase.
-```basic
-PRINT LCASE$("Hello")  ' Output: hello
-```
 
 ### INSTR(s$, search$) or INSTR(start, s$, search$)
 Finds position of substring (1-based, 0 if not found).
@@ -149,7 +107,113 @@ PRINT INSTR("Hello World", "xyz")      ' Output: 0
 PRINT INSTR(8, "Hello World", "o")     ' Output: 8
 ```
 
+
+### INVERT(s$)
+Inverts a string
+```basic
+PRINT INVERT("Hello World")      ' Output: dlroW olleH
+```
+
+
+### LCASE$(s$)
+Converts to lowercase.
+```basic
+PRINT LCASE$("Hello")  ' Output: hello
+```
+
+
+### LEFT(s$, n)
+Returns first n characters.
+```basic
+PRINT LEFT$("Hello World", 5)  ' Output: Hello
+```
+
+
+### LEN(s$)
+Returns string length.
+```basic
+PRINT LEN("Hello")  ' Output: 5
+PRINT LEN("")       ' Output: 0
+```
+
+
+### LTRIM(s$)
+Removes blank characters from the left of the text
+```basic
+PRINT LTRIM("        Hello World") ' Output: Hello World
+```
+
+
+### MID(s$, start) or MID(s$, start, length)
+Returns substring starting at position (1-based).
+```basic
+PRINT MID$("Hello World", 7)     ' Output: World
+PRINT MID$("Hello World", 7, 3)  ' Output: Wor
+PRINT MID$("Hello World", 1, 5)  ' Output: Hello
+```
+
+
+### REPEAT(s$, n)
+Repeats the text requested times
+```basic
+LET a$ = REPEAT("Foo", 10)
+PRINT a$ ' Output: FooFooFooFooFooFooFooFooFooFoo
+```
+
+
+### RIGHT(s$, n)
+Returns last n characters.
+```basic
+PRINT RIGHT$("Hello World", 5) ' Output: World
+```
+
+
+### RTRIM(s$)
+Removes blank characters from the right of the text
+```basic
+LET a$ = "Foo     "
+LET b$ = "Bar"
+a$ = RTRIM(a$)
+PRINT a$ + b$ ' Output: FooBar
+```
+
+
+### STR(n)
+Converts number to string.
+```basic
+LET s$ = STR$(42)
+PRINT "Value: " + s$  ' Output: Value: 42
+```
+
+
+### TRIM(s$)
+Removes blank characters from start and end of text
+```basic
+LET a$ = "    Foo     "
+LET b$ = "    Bar     "
+a$ = TRIM(a$)
+b$ = TRIM(b$)
+PRINT a$ + b$ ' Output: FooBar
+```
+
+
+### UCASE$(s$)
+Converts to uppercase.
+```basic
+PRINT UCASE$("Hello")  ' Output: HELLO
+```
+
+
+### VAL(s$)
+Converts string to number.
+```basic
+LET n$ = VAL("42")
+PRINT n$ + 8        ' Output: 50
+```
+
+
 ## Array Functions
+
 
 ### LEN(array$())
 Returns number of elements in array.
@@ -160,6 +224,7 @@ items$(1) = "b"
 items$(2) = "c"
 PRINT LEN(items$())  ' Output: 3
 ```
+
 
 ### HASKEY(array$(key))
 Returns 1 if key exists, 0 otherwise.
@@ -173,6 +238,7 @@ PRINT HASKEY(data$("age"))    ' Output: 0
 
 ## Input Functions
 
+
 ### INKEY
 Returns current key press (non-blocking). Returns 0 if no key pressed.
 ```basic
@@ -184,11 +250,13 @@ Returns current key press (non-blocking). Returns 0 if no key pressed.
     GOTO [loop]
 ```
 
+
 Special keys return values > 256:
 - Arrow keys: KEY_UP#, KEY_DOWN#, KEY_LEFT#, KEY_RIGHT#
 - Function keys: KEY_F1# through KEY_F12#
 
-### MOUSEX, MOUSEY
+
+### MOUSEX, MOUSEY (not done yet)
 Returns mouse cursor position.
 ```basic
 SCREEN 12
@@ -198,7 +266,8 @@ SCREEN 12
     GOTO [loop]
 ```
 
-### MOUSEB
+
+### MOUSEB (not done yet)
 Returns mouse button state (bitmask).
 ```basic
 ' MOUSE_LEFT# = 1, MOUSE_RIGHT# = 2, MOUSE_MIDDLE# = 4
@@ -207,7 +276,9 @@ IF buttons$ AND MOUSE_LEFT# THEN PRINT "Left clicked"
 IF buttons$ AND MOUSE_RIGHT# THEN PRINT "Right clicked"
 ```
 
+
 ## Logical Values
+
 
 ### TRUE, FALSE
 Boolean constants.
