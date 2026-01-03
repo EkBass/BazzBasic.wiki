@@ -46,6 +46,59 @@ PRINT ""
 PRINT
 ```
 
+## Escaped characters
+
+### Quot
+
+```basic
+PRINT "He said, \"Hello World\""
+```
+```batch
+He said, "Hello World"
+```
+
+### New line
+
+```basic
+PRINT "Line 1\nLine 2"
+```
+```batch
+
+Line 1
+
+Line 2
+```
+
+
+### Tab
+
+```basic
+PRINT "Tab\there"
+```
+```batch
+Tab    here
+```
+
+
+### Backslash
+
+```basic
+PRINT "Path: C:\\Users\\Krisu"
+```
+```batch
+Path: C:\Users\Krisu
+```
+
+
+### Invalid
+
+```basic
+PRINT "Invalid: \x keeps backslash"
+```
+```batch
+Invalid: \x keeps backslash
+```
+
 ## INPUT Statement
 
 Read user input into a variable.
