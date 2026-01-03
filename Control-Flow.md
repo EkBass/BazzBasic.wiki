@@ -230,6 +230,11 @@ PRINT "[jump]"
 RETURN
 ```
 
+```batch
+[start]
+[jump]
+Ending line
+```
 
 ### Using Key Constants
 
@@ -245,12 +250,6 @@ RETURN
     IF key$ = KEY_SPACE# THEN GOSUB [fire]
     
     GOTO [game_loop]
-```
-
-```batch
-[start]
-[jump]
-Ending line
 ```
 
 ## END Statement
