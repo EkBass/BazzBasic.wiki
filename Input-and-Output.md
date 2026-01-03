@@ -65,7 +65,6 @@ PRINT "Line 1\nLine 2"
 ```batch
 
 Line 1
-
 Line 2
 ```
 
