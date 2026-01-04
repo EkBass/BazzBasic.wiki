@@ -258,39 +258,21 @@ Color values (0-15):
 
 ### SCREEN - Set Mode (not yet added)
 
-BazzBasic supports the same screen modes as FreeBASIC:
-
 ```basic
-SCREEN 0     ' Text mode (default)
-SCREEN 13    ' 320x200, 256 colors (classic DOS game mode)
-SCREEN 18    ' 640x480, 256K colors
+SCREEN mode               ' IE: SCREEN 12 (640x480)
+SCREEN 0, 800, 600        ' Custom size
+SCREEN 0, 1024, 768, "My Game"  ' Custom size with a title
 ```
 
 #### Screen Mode Reference
 
-| Mode | Resolution | Text | Char Size | Colors | Emulation |
-|------|------------|------|-----------|--------|------------|
-| 1 | 320x200 | 40x25 | 8x8 | 16 bg + 4 fg sets | CGA |
-| 2 | 640x200 | 80x25 | 8x8 | 16 (2 attr) | CGA |
-| 7 | 320x200 | 40x25 | 8x8 | 16 (16 attr) | EGA |
-| 8 | 640x200 | 80x25 | 8x8 | 16 (16 attr) | EGA |
-| 9 | 640x350 | 80x25 or 80x43 | 8x14 or 8x8 | 16 (16 attr) | EGA |
-| 11 | 640x480 | 80x30 or 80x60 | 8x16 or 8x8 | 256K (2 attr) | VGA |
-| 12 | 640x480 | 80x30 or 80x60 | 8x16 or 8x8 | 256K (16 attr) | VGA |
-| 13 | 320x200 | 40x25 | 8x8 | 256K (256 attr) | MCGA |
-| 14 | 320x240 | 40x30 | 8x8 | 256K (256 attr) | - |
-| 15 | 400x300 | 50x37 | 8x8 | 256K (256 attr) | - |
-| 16 | 512x384 | 64x24 or 64x48 | 8x16 or 8x8 | 256K (256 attr) | - |
-| 17 | 640x400 | 80x25 or 80x50 | 8x16 or 8x8 | 256K (256 attr) | - |
-| 18 | 640x480 | 80x30 or 80x60 | 8x16 or 8x8 | 256K (256 attr) | - |
-| 19 | 800x600 | 100x37 or 100x75 | 8x16 or 8x8 | 256K (256 attr) | - |
-| 20 | 1024x768 | 128x48 or 128x96 | 8x16 or 8x8 | 256K (256 attr) | - |
-| 21 | 1280x1024 | 160x64 or 160x128 | 8x16 or 8x8 | 256K (256 attr) | - |
-
-**Common choices:**
-- **Mode 13** - Classic 320x200 with 256 colors, great for retro games
-- **Mode 18** - Modern 640x480 with full color support
-- **Mode 19-21** - Higher resolutions for modern displays
+0 = 640x400 (text-emulation)
+1 = 320x200 (low-res)
+2 = 640x350 (medium-res)
+7 = 320x200 (VGA)
+9 = 640x350 (EGA)
+12 = 640x480 (VGA)
+13 = 320x200 (MCGA)
 
 ### SLEEP - Pause Execution
 
