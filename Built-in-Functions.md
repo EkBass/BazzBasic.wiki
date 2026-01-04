@@ -47,6 +47,13 @@ PRINT EXP(1)        ' Output: 2.718...
 PRINT EXP(0)        ' Output: 1
 ```
 
+### FLOOR(n)
+Rounds down and returns the largest integer
+```basic
+PRINT FLOOR(1.1)      ' Output: 1
+PRINT FLOOR(1.95)       ' Output: 1
+PRINT FLOOR(300)       ' Output: 300
+```
 
 ### INT(n)
 Returns the integer part (truncates toward zero).
