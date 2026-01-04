@@ -398,8 +398,7 @@ DIM angle$
 LET angle$ = 0
 
 WHILE INKEY <> 27
-    SCREENLOCK ON
-    
+        
     LET angle$ = angle$ + 2
     IF angle$ >= 360 THEN
         LET angle$ = 0
@@ -409,7 +408,13 @@ WHILE INKEY <> 27
     ROTATESHAPE circle$, angle$ * 0.5
     ROTATESHAPE triangle$, angle$ * -1
     
-    CLS
+	SCREENLOCK ON
+	
+	' Filling screen with LINE... BF is actually faster than CLS which works better with console
+    COLOR 0, 0
+    LINE (0, 80)-(640, 480), 0, BF
+	
+	' Draw the shapes
     DRAWSHAPE square$
     DRAWSHAPE circle$
     DRAWSHAPE triangle$
@@ -418,50 +423,14 @@ WHILE INKEY <> 27
     LOCATE 1, 1
     PRINT "Angle: "; angle$; "   "
     PRINT "Press ESC to exit"
-    
     SCREENLOCK OFF
+	
     SLEEP 16
 WEND
 
 REMOVESHAPE square$
 REMOVESHAPE circle$
 REMOVESHAPE triangle$
-END
-```
-
-### Example 2: Mouse Paint Program
-
-```basic
-SCREEN 12, 640, 480, "Paint Program"
-CLS
-
-COLOR 15, 0
-LOCATE 1, 1
-PRINT "Left click to draw, Right click to erase, ESC to exit"
-
-DIM x$
-DIM y$
-DIM buttons$
-DIM color$
-
-WHILE INKEY <> 27
-    LET x$ = MOUSEX
-    LET y$ = MOUSEY
-    LET buttons$ = MOUSEB
-    
-    IF buttons$ AND 1 THEN
-        REM Left button - draw white
-        PSET (x$, y$), 15
-    ENDIF
-    
-    IF buttons$ AND 4 THEN
-        REM Right button - erase (black)
-        PSET (x$, y$), 0
-    ENDIF
-    
-    SLEEP 10
-WEND
-
 END
 ```
 
