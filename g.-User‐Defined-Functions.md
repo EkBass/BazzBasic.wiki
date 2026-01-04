@@ -122,15 +122,13 @@ User-defined functions have their own local scope that is completely isolated fr
 
 ```basic
 LET b$ = 100              ' Global variable
-
+LET C# = "Foo"
 DEF FN test$(a$)           ' Parameter a$ is local
     LET b$ = 2            ' Local b$ (separate from global b$)
+    PRINT C#              ' Global constants are available
     a$ = a$ * b$          ' Uses local a$ (100) and local b$ (2)
     RETURN a$             ' Returns 200
 END DEF
-
-PRINT FN test$(b$)         ' Passes value 100, outputs: 200
-PRINT b$                  ' Global b$ unchanged, outputs: 100
 ```
 
 **In this example:**
