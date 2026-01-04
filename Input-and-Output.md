@@ -177,3 +177,7 @@ Non-blocking keyboard check. Returns 0 if no key pressed.
 | KEY_PGUP# | 329 | Page Up |
 | KEY_PGDN# | 337 | Page Down |
 | KEY_F1# - KEY_F12# | 315-324, 389-390 | Function keys |
+
+## Graphics
+
+See [Graphics-Documentation](https://github.com/EkBass/BazzBasic/wiki/Graphics-Documentation)
