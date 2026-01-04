@@ -68,6 +68,36 @@ Natural logarithm (base e).
 PRINT LOG(2.718)    ' Output: 0.999896315728952
 ```
 
+### MAX(n, n)
+Return higher one from two numbers
+```basic
+LET A# = 1
+LET A$ = 9.8
+PRINT MAX(A#, A$)    ' Output: 9.8
+```
+
+### MIN(n, n)
+Return smaller one from two numbers
+```basic
+LET A# = 1
+LET A$ = 9.8
+PRINT MIN(A#, A$)    ' Output: 1
+```
+
+### MOD(n, n)
+Return modulus (remainder) of the two numbers
+```basic
+PRINT MOD(10, 3)    ' Output: 1
+PRINT MOD(100, 20)	' Output: 0
+```
+
+### POW(n, n)
+Return a number raised to the power of another number
+```basic
+PRINT POW(3, 3)    	' Output: 27
+PRINT POW(2, 2)		' Output: 4
+```
+
 ### RND(n)
 Returns a random integer from 0 to n-1.
 ```basic
@@ -199,6 +229,15 @@ PRINT a$ ' Output: FooFooFooFooFooFooFooFooFooFoo
 ```
 
 
+### REPLACE(s$,a$, b$)
+Replaces a$ with b$ from s$
+```basic
+LET text$ = "Hello World"
+LET result$ = REPLACE(text$, "World", "BazzBasic")
+PRINT result$  ' "Hello BazzBasic"
+```
+
+
 ### RIGHT(s$, n)
 Returns last n characters.
 ```basic
@@ -215,6 +254,26 @@ a$ = RTRIM(a$)
 PRINT a$ + b$ ' Output: FooBar
 ```
 
+### SPLIT(s$, a$, b$)
+Splits string in to array according seperator
+```basic
+DIM parts$
+REM Split with ","
+LET count$ = SPLIT(parts$, "apple,banana,orange", ",")
+PRINT "Parts: "; count$
+PRINT parts$(0)  ' "apple"
+PRINT parts$(1)  ' "banana"
+PRINT parts$(2)  ' "orange"
+```
+
+
+### SRAND(n)
+Returns random string lenght of <n> from allowed chars.
+
+**Allowed chars:**  *ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456780-_*
+```basic
+PRINT SRAND(10)  ' Output example: noAR1S-Qw§
+```
 
 ### STR(n)
 Converts number to string.
@@ -294,7 +353,7 @@ Special keys return values > 256:
 - Function keys: KEY_F1# through KEY_F12#
 
 
-### MOUSEX, MOUSEY (not done yet)
+### MOUSEX, MOUSEY
 Returns mouse cursor position.
 ```basic
 SCREEN 12
@@ -305,7 +364,7 @@ SCREEN 12
 ```
 
 
-### MOUSEB (not done yet)
+### MOUSEB
 Returns mouse button state (bitmask).
 ```basic
 ' MOUSE_LEFT# = 1, MOUSE_RIGHT# = 2, MOUSE_MIDDLE# = 4
