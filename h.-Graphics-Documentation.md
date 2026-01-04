@@ -377,177 +377,24 @@ ENDIF
 
 ### Example 1: Rotating Shapes
 
-```basic
-SCREEN 12, 640, 480, "Rotating Shapes Demo"
-CLS
+[RotatingShapesDemo.bas](https://github.com/EkBass/BazzBasic/blob/main/examples/RotatingShapesDemo.bas)
 
-REM Create shapes
-DIM square$
-DIM circle$
-DIM triangle$
+### Example 2: Bouncing Ball
+[BouncingBall.bas](https://github.com/EkBass/BazzBasic/blob/main/examples/BouncingBall.bas)
 
-LET square$ = LOADSHAPE("RECTANGLE", 60, 60, RGB(255, 0, 0))
-LET circle$ = LOADSHAPE("CIRCLE", 60, 60, RGB(0, 255, 0))
-LET triangle$ = LOADSHAPE("TRIANGLE", 60, 60, RGB(0, 0, 255))
-
-MOVESHAPE square$, 160, 240
-MOVESHAPE circle$, 320, 240
-MOVESHAPE triangle$, 480, 240
-
-DIM angle$
-LET angle$ = 0
-
-WHILE INKEY <> 27
-        
-    LET angle$ = angle$ + 2
-    IF angle$ >= 360 THEN
-        LET angle$ = 0
-    ENDIF
-    
-    ROTATESHAPE square$, angle$
-    ROTATESHAPE circle$, angle$ * 0.5
-    ROTATESHAPE triangle$, angle$ * -1
-    
-	SCREENLOCK ON
-	
-	' Filling screen with LINE... BF is actually faster than CLS which works better with console
-    COLOR 0, 0
-    LINE (0, 80)-(640, 480), 0, BF
-	
-	' Draw the shapes
-    DRAWSHAPE square$
-    DRAWSHAPE circle$
-    DRAWSHAPE triangle$
-    
-    COLOR 15, 0
-    LOCATE 1, 1
-    PRINT "Angle: "; angle$; "   "
-    PRINT "Press ESC to exit"
-    SCREENLOCK OFF
-	
-    SLEEP 16
-WEND
-
-REMOVESHAPE square$
-REMOVESHAPE circle$
-REMOVESHAPE triangle$
-END
-```
-
-### Example 3: Bouncing Ball
-
-```basic
-SCREEN 12, 640, 480, "Bouncing Ball"
-CLS
-
-DIM ball$
-LET ball$ = LOADSHAPE("CIRCLE", 30, 30, RGB(255, 255, 0))
-
-DIM x$
-DIM y$
-DIM dx$
-DIM dy$
-
-LET x$ = 320
-LET y$ = 240
-LET dx$ = 3
-LET dy$ = 2
-
-WHILE INKEY <> 27
-    SCREENLOCK ON
-    
-    REM Update position
-    LET x$ = x$ + dx$
-    LET y$ = y$ + dy$
-    
-    REM Bounce off walls
-    IF x$ <= 15 OR x$ >= 625 THEN
-        LET dx$ = dx$ * -1
-    ENDIF
-    
-    IF y$ <= 15 OR y$ >= 465 THEN
-        LET dy$ = dy$ * -1
-    ENDIF
-    
-    REM Draw
-    CLS
-    MOVESHAPE ball$, x$, y$
-    DRAWSHAPE ball$
-    
-    COLOR 15, 0
-    LOCATE 1, 1
-    PRINT "Press ESC to exit"
-    
-    SCREENLOCK OFF
-    SLEEP 16
-WEND
-
-REMOVESHAPE ball$
-END
-```
-
-### Example 4: Interactive Buttons
-
-```basic
-SCREEN 12, 640, 480, "Button Demo"
-CLS
-
-REM Draw button areas
-LINE (100, 100)-(250, 150), RGB(100, 100, 200), BF
-LINE (100, 200)-(250, 250), RGB(200, 100, 100), BF
-LINE (100, 300)-(250, 350), RGB(100, 200, 100), BF
-
-COLOR 15, 0
-LOCATE 8, 15
-PRINT "Blue Button"
-LOCATE 15, 15
-PRINT "Red Button"
-LOCATE 22, 15
-PRINT "Green Button"
-
-DIM x$
-DIM y$
-DIM buttons$
-
-WHILE INKEY <> 27
-    LET x$ = MOUSEX
-    LET y$ = MOUSEY
-    LET buttons$ = MOUSEB
-    
-    IF buttons$ AND 1 THEN
-        IF x$ >= 100 AND x$ <= 250 THEN
-            IF y$ >= 100 AND y$ <= 150 THEN
-                COLOR 12, 0
-                LOCATE 28, 1
-                PRINT "Blue button clicked!  "
-            ENDIF
-            IF y$ >= 200 AND y$ <= 250 THEN
-                COLOR 12, 0
-                LOCATE 28, 1
-                PRINT "Red button clicked!   "
-            ENDIF
-            IF y$ >= 300 AND y$ <= 350 THEN
-                COLOR 10, 0
-                LOCATE 28, 1
-                PRINT "Green button clicked! "
-            ENDIF
-        ENDIF
-    ENDIF
-    
-    SLEEP 10
-WEND
-
-END
-```
 
 ## Performance Tips
 
 1. **Always use SCREENLOCK for animation:**
    ```basic
    WHILE 1
-       SCREENLOCK ON
-       ' All drawing here
-       SCREENLOCK OFF
+   	' Math and logic here
+   		
+		SCREENLOCK ON
+		' All drawing here
+		SCREENLOCK OFF
+	
+		' Delay here'
        SLEEP 16
    WEND
    ```
@@ -559,19 +406,28 @@ END
    LINE (0, 50)-(640, 480), 0, BF
    ```
 
-3. **Remove unused shapes:**
+3. **LINE... BF is much faster than CLS**
+   ```basic
+	' Filling screen with LINE... BF is faster than CLS
+	' CLS works fine with console
+    COLOR 0, 0
+    LINE (0, 80)-(640, 480), 0, BF
+	```
+
+
+4. **Remove unused shapes:**
    ```basic
    REMOVESHAPE oldShape$  ' Free memory
    ```
 
-4. **Use RGB() once, store value:**
+5. **Use RGB() once, store value:**
    ```basic
    DIM myColor$
    LET myColor$ = RGB(128, 64, 200)
    ' Use myColor$ multiple times
    ```
 
-5. **Target 60 FPS with SLEEP 16:**
+6. **Target 60 FPS with SLEEP 16:**
    ```basic
    SLEEP 16  ' ~60 FPS (1000ms / 60 ≈ 16ms)
    ```
