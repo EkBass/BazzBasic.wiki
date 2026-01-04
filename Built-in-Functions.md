@@ -5,19 +5,40 @@
 ### ABS(n)
 Returns the absolute value.
 ```basic
-PRINT ABS(-5)      ' Output: 5
-PRINT ABS(3)       ' Output: 3
+PRINT ABS(1.5)	' 1.5
+PRINT ABS(-1.5)	' 1.5
 ```
 
+### ATAN(n)
+Returns the arc tangent of a number
+```basic
+PRINT ATAN(1.5)	' 0.982793723247329
+PRINT ATAN(-1.5)	' -0.982793723247329
+```
 
 ### CINT(n)
-Returns the integer nearest in magnitude to expr.
+The Cint function converts an expression to type Integer.
 ```basic
 PRINT CINT(3.7)     ' Output: 4
 PRINT CINT(3.3)		' Output 3
 PRINT CINT(-3.7)    ' Output: -4
 ```
 
+### CEIL(n)
+Returns the smallest integer that is greater than or equal to a given number
+```basic
+PRINT CEIL(3.7)     ' Output: 4
+PRINT CEIL(3.3)		' Output 4
+PRINT CEIL(-3.7)    ' Output: -4
+```
+
+### COS(n)
+Returns the cosine of an angle
+```basic
+PRINT COS(0)    ' Output: 1
+PRINT COS(45)	' Output 0.5253219888177297
+PRINT COS(90)   ' Output: -0.4480736161291701
+```
 
 ### EXP(n)
 Exponential (e^n).
@@ -34,13 +55,11 @@ PRINT INT(3.7)     ' Output: 3
 PRINT INT(-3.7)    ' Output: -3
 ```
 
-
 ### LOG(n)
 Natural logarithm (base e).
 ```basic
 PRINT LOG(2.718)    ' Output: 0.999896315728952
 ```
-
 
 ### RND(n)
 Returns a random integer from 0 to n-1.
@@ -52,6 +71,13 @@ PRINT RND(100)     ' Output: 0-99
 LET dice$ = RND(6) + 1
 ```
 
+### ROUND(n)
+Rounds a number according to standard rules
+```basic
+PRINT ROUND(1.1)    ' Output: 1
+PRINT ROUND(1.5)	' Output 2
+PRINT ROUND(1.9)   ' Output: 2
+```
 
 ### SGN(n)
 Returns the sign: -1, 0, or 1.
@@ -61,24 +87,29 @@ PRINT SGN(0)       ' Output: 0
 PRINT SGN(5)       ' Output: 1
 ```
 
+### SIN(n)
+Returns the sine of a number
+```basic
+PRINT SIN(-5)      ' Output: 0.9589242746631385
+PRINT SIN(0)       ' Output: 0
+PRINT SIN(5)       ' Output: -0.9589242746631385
+```
 
 ### SQR(n)
 Returns the square root.
 ```basic
-PRINT SQR(16)      ' Output: 4
-PRINT SQR(2)       ' Output: 1.414...
+PRINT SQR(0)      ' Output: 0
+PRINT SQR(5)       ' Output: 2.23606797749979
+PRINT SQR(9)       ' Output: 3
 ```
 
-
-### SIN(n), COS(n), TAN(n)
-Trigonometric functions (radians).
+### TAN(n)
+Returns the tangent of the given angle
 ```basic
-LET PI# = 3.14159
-PRINT SIN(PI# / 2)  ' Output: 0.9999999999991198
-PRINT COS(0)        ' Output: 1
-PRINT TAN(PI# / 4)  ' Output: 0.9999986732059836
+PRINT TAN(0)      ' Output: 0
+PRINT TAN(5)       ' Output: -3.380515006246586
+PRINT TAN(9)       ' Output: -0.45231565944180985
 ```
-
 
 ## String Functions
 
