@@ -256,7 +256,7 @@ Color values (0-15):
 | 14 | Yellow |
 | 15 | White |
 
-### SCREEN - Set Mode (not yet added)
+### SCREEN - Set Mode
 
 ```basic
 SCREEN mode               ' IE: SCREEN 12 (640x480)
@@ -264,15 +264,17 @@ SCREEN 0, 800, 600        ' Custom size
 SCREEN 0, 1024, 768, "My Game"  ' Custom size with a title
 ```
 
-#### Screen Mode Reference
+#### Screen common BASIC modes
 
-0 = 640x400 (text-emulation)
-1 = 320x200 (low-res)
-2 = 640x350 (medium-res)
-7 = 320x200 (VGA)
-9 = 640x350 (EGA)
-12 = 640x480 (VGA)
-13 = 320x200 (MCGA)
+| Value | Screen|
+|-------|-------|
+|0|640x400 (text-emulation)|
+|1|320x200 (low-res)|
+|2|640x350 (medium-res)|
+|7|320x200 (VGA)|
+|9|640x350 (EGA)|
+|12|640x480 (VGA)|
+|13|320x200 (MCGA)|
 
 ### SLEEP - Pause Execution
 
