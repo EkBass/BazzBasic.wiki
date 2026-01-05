@@ -1,16 +1,10 @@
-## PRINT Statement
+# Input and Output
+
+## Basic Output
 
 Output text and values to the screen.
 
-### Basic Output
-
-```basic# Input and Output
-
-## PRINT Statement
-
-Output text and values to the screen.
-
-### Basic Output
+### PRINT
 
 ```basic
 PRINT "Hello, World!"
@@ -26,7 +20,7 @@ Use comma `,` to separate values:
 LET name$ = "Alice"
 LET score$ = 100
 PRINT "Player:", name$, "Score:", score$
-' Output: Player:Alice Score:100
+' Output: Player: Alice   Score:  100
 ```
 
 Use semicolon `;` for no separator:
@@ -58,21 +52,15 @@ PRINT
 
 ```basic
 PRINT "He said, \"Hello World\""
-```
-```batch
-He said, "Hello World"
+' Output: He said, "Hello World"
 ```
 
 ### New line
 
 ```basic
 PRINT "Line 1\nLine 2"
-```
-```batch
-
-Line 1
-
-Line 2
+' Output: Line 1
+' Line 2
 ```
 
 
@@ -80,9 +68,7 @@ Line 2
 
 ```basic
 PRINT "Tab\there"
-```
-```batch
-Tab    here
+' Output: Tab    here
 ```
 
 
@@ -90,9 +76,7 @@ Tab    here
 
 ```basic
 PRINT "Path: C:\\Users\\Krisu"
-```
-```batch
-Path: C:\Users\Krisu
+' Output: Path: C:\Users\Krisu
 ```
 
 
@@ -100,9 +84,7 @@ Path: C:\Users\Krisu
 
 ```basic
 PRINT "Invalid: \x keeps backslash"
-```
-```batch
-Invalid: \x keeps backslash
+' Output: Invalid: \x keeps backslash
 ```
 
 ## INPUT Statement
@@ -115,6 +97,11 @@ INPUT can declare variable just as LET
 ```basic
 INPUT "Enter your name: ", name$
 PRINT "Hello, "; name$
+```
+
+### Input with multiple values
+```basic
+INPUT "Enter x, y: ", x$, y$
 ```
 
 ### Numeric Input
@@ -135,6 +122,14 @@ INPUT answer$
 ' Shows: ?
 ```
 
+## SLEEP
+
+```basic
+PRINT "Wait 2 seconds..."
+SLEEP 2000
+PRINT "Done!"
+```
+
 ## Keyboard Input (INKEY)
 
 Non-blocking keyboard check. Returns 0 if no key pressed.
@@ -142,8 +137,9 @@ Non-blocking keyboard check. Returns 0 if no key pressed.
 ### Basic Usage
 
 ```basic
+LET k$
 [loop]
-    LET k$ = INKEY
+    k$ = INKEY
     IF k$ <> 0 THEN
         PRINT "Key pressed: "; k$
     END IF
@@ -175,3 +171,15 @@ Non-blocking keyboard check. Returns 0 if no key pressed.
 | KEY_PGUP# | 329 | Page Up |
 | KEY_PGDN# | 337 | Page Down |
 | KEY_F1# - KEY_F12# | 315-324, 389-390 | Function keys |
+
+## See also
+Following functionalities are explained at [h.-Graphics-Documentation](h.-Graphics-Documentation.md)
+
+### CLS
+Clear the screen
+
+### LOCATE
+Moves cursor on console
+
+### COLOR
+Changes font and background colors
