@@ -183,3 +183,6 @@ Moves cursor on console
 
 ### COLOR
 Changes font and background colors
+
+### GETCONSOLE
+Reads characters and colors from console
