@@ -1,17 +1,16 @@
 ## Screen Control
 
-### SCREEN - Initialize Graphics Mode
 
+### SCREEN - Initialize Graphics Mode
 Initialize SDL2 graphics window with specified resolution and title.
 
 ```basic
 SCREEN mode                      ' Standard BASIC mode
-SCREEN 0, width, height         ' Custom resolution
+SCREEN 0, width, height          ' Custom resolution
 SCREEN 0, width, height, "Title" ' Custom resolution with window title
 ```
 
-#### Standard BASIC Modes
-
+### Standard BASIC Modes
 | Mode | Resolution | Description |
 |------|-----------|-------------|
 | 0 | 640×400 | Text emulation mode |
@@ -22,28 +21,27 @@ SCREEN 0, width, height, "Title" ' Custom resolution with window title
 | 12 | 640×480 | VGA standard (recommended) |
 | 13 | 320×200 | MCGA mode |
 
-#### Examples
 
+#### Examples
 ```basic
 SCREEN 12                        ' 640×480 VGA mode
-SCREEN 0, 800, 600              ' 800×600 custom size
-SCREEN 0, 1024, 768, "My Game"  ' 1024×768 with custom title
+SCREEN 0, 800, 600               ' 800×600 custom size
+SCREEN 0, 1024, 768, "My Game"   ' 1024×768 with custom title
 ```
 
-### CLS - Clear Screen
 
-Clear entire screen to background color.
-
+### CLS
+Clear entire screen to background color.  
+**Note:** See performance tips for graphics
 ```basic
-CLS                  ' Clear screen
+CLS                 ' Clear screen
 COLOR 1, 0          ' Set blue background
 CLS                 ' Clear to blue
 ```
 
-### LOCATE - Position Text Cursor
 
+### LOCATE
 Move text cursor to specified row and column (1-based).
-
 ```basic
 LOCATE row, column
 
@@ -53,13 +51,10 @@ PRINT "Centered"
 LOCATE 1, 1         ' Top-left corner
 PRINT "Header"
 ```
-
 **Note:** In graphics mode, character positions are based on 8×8 pixel font cells.
 
-### COLOR - Set Text Colors
-
+### COLOR
 Set foreground (text) and background colors.
-
 ```basic
 COLOR foreground, background
 
@@ -69,7 +64,7 @@ PRINT "Warning!"
 COLOR 15, 0         ' White on black (default)
 ```
 
-#### Color Palette (0-15)
+### Color Palette (0-15)
 
 | Value | Color | Value | Color |
 |-------|-------|-------|-------|
@@ -82,10 +77,8 @@ COLOR 15, 0         ' White on black (default)
 | 6 | Brown | 14 | Yellow |
 | 7 | Light Gray | 15 | White |
 
-### SCREENLOCK - Double Buffering Control
-
+### SCREENLOCK
 Control when graphics are displayed to prevent flickering.
-
 ```basic
 SCREENLOCK ON       ' Lock screen (start buffering)
 SCREENLOCK OFF      ' Unlock and display (present buffer)
@@ -120,9 +113,7 @@ WEND
 ## Basic Graphics Primitives
 
 ### PSET - Draw Pixel
-
 Draw a single pixel at coordinates (x, y).
-
 ```basic
 PSET (x, y), color
 
@@ -131,9 +122,7 @@ PSET (320, 240), 12     ' Red pixel at center
 ```
 
 ### LINE - Draw Lines and Boxes
-
 Draw lines or filled/unfilled rectangles.
-
 ```basic
 LINE (x1, y1)-(x2, y2), color           ' Line
 LINE (x1, y1)-(x2, y2), color, B        ' Box (outline)
@@ -141,7 +130,6 @@ LINE (x1, y1)-(x2, y2), color, BF       ' Box Filled
 ```
 
 #### Examples
-
 ```basic
 LINE (10, 10)-(100, 50), 15             ' White line
 LINE (50, 50)-(150, 150), 12, B         ' Red box outline
@@ -149,9 +137,7 @@ LINE (200, 100)-(300, 200), 9, BF       ' Blue filled box
 ```
 
 ### CIRCLE - Draw Circle
-
 Draw circle or filled circle at center point.
-
 ```basic
 CIRCLE (centerX, centerY), radius, color
 CIRCLE (centerX, centerY), radius, color, filled
@@ -161,9 +147,7 @@ CIRCLE (100, 100), 30, 12, 1            ' Red filled circle
 ```
 
 ### PAINT - Fill Area
-
 Fill an enclosed area with color (flood fill).
-
 ```basic
 PAINT (x, y), fillColor, borderColor
 
@@ -173,9 +157,7 @@ PAINT (150, 150), 12, 15                ' Fill red inside white border
 ```
 
 ### RGB - Create Color Value
-
 Create custom RGB color (0-255 per channel).
-
 ```basic
 LET color$ = RGB(red, green, blue)
 
@@ -186,12 +168,15 @@ LET orange$ = RGB(255, 165, 0)
 CIRCLE (320, 240), 50, orange$
 ```
 
+### POINT
+
+Generating POINT with SDL2 would make it stupid slow. Not supported currently.
+
 ## Shape System (Sprites)
 
 ### LOADSHAPE - Create Shape
 
-Create a new shape and return its ID.
-
+Create or load a new shape and return its ID.
 ```basic
 id$ = LOADSHAPE(type$, width, height, color)
 ```
@@ -327,7 +312,34 @@ REMOVESHAPE square$             ' Delete and free memory
 
 **Note:** Always remove shapes when done to free memory!
 
+### LOADIMAGE
+**Note:** Images can be handled just as shapes
+```basic
+SCREEN 12
+DIM sprite$
+LET sprite$ = LOADIMAGE("temp.bmp")
+' Currently, only .bmp is supported
+
+MOVESHAPE sprite$, 320, 240
+ROTATESHAPE sprite$, 45      ' Rotate 45
+SCALESHAPE sprite$, 2.0      ' Scale by 2
+
+SCREENLOCK ON
+DRAWSHAPE sprite$
+SCREENLOCK OFF
+SLEEP 3000
+REMOVESHAPE sprite$          ' Free mem
+END
+```
+
 ## Mouse Input
+
+### MOUSE CONSTANTS
+```basic
+MOUSE_LEFT#    ' Value: 1
+MOUSE_RIGHT#   ' Value: 2
+MOUSE_MIDDLE#  ' Value: 4
+```
 
 ### MOUSEX / MOUSEY - Mouse Position
 
@@ -350,9 +362,9 @@ Get mouse button state (bitwise flags).
 buttons$ = MOUSEB
 
 ' Button flags:
-' 1 = Left button
-' 2 = Middle button  
-' 4 = Right button
+' MOUSE_LEFT#    ' Value: 1
+' MOUSE_RIGHT#   ' Value: 2
+' MOUSE_MIDDLE#  ' Value: 4
 ```
 
 **Check specific buttons:**
@@ -360,11 +372,11 @@ buttons$ = MOUSEB
 ```basic
 LET buttons$ = MOUSEB
 
-IF buttons$ AND 1 THEN
+IF buttons$ AND MOUSE_LEFT# THEN
     PRINT "Left button pressed"
 ENDIF
 
-IF buttons$ AND 4 THEN
+IF buttons$ AND MOUSE_RIGHT# THEN
     PRINT "Right button pressed"
 ENDIF
 
@@ -394,7 +406,7 @@ ENDIF
 		' All drawing here
 		SCREENLOCK OFF
 	
-		' Delay here'
+		' Delay here
        SLEEP 16
    WEND
    ```
