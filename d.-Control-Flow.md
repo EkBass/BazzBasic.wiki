@@ -81,6 +81,8 @@ END IF
 
 ## FOR Loops
 
+**Note:** FOR can initialize variable itself, without LET
+
 ### Basic FOR
 
 ```basic
@@ -207,7 +209,9 @@ END
     RETURN
 ```
 
-### Variables as jump pointers
+### Variables as GOTO/GOSUB pointers
+
+**Note:** A variable can be used to indicate the location of the jump.
 
 ```basic
 LET foo$ = "[start]"
@@ -233,6 +237,26 @@ RETURN
 [jump]
 Ending line
 ```
+
+### Function Scope Isolation
+
+Inside user-defined functions, GOTO and GOSUB can only jump to labels within the same function:
+
+```basic
+' GOTO cannot jump outside function
+DEF FN test$(x$)
+    [local_label]
+    IF x$ < 10 THEN
+        x$ = x$ + 1
+        GOTO [local_label]    ' OK - within function
+    END IF
+    RETURN x$
+END DEF
+
+[outside] ' GOTO [outside] from inside function would cause ERROR:
+PRINT "Outside"
+```
+
 
 ## Using Key Constants
 
@@ -260,25 +284,4 @@ IF error$ THEN
     END
 END IF
 PRINT "This runs if no error"
-```
-
-## Function Scope Isolation
-
-Inside user-defined functions, GOTO and GOSUB can only jump to labels within the same function:
-
-```basic
-DEF FN test(x$)
-    [local_label]
-    IF x$ < 10 THEN
-        x$ = x$ + 1
-        GOTO [local_label]    ' OK - within function
-    END IF
-    RETURN x$
-END DEF
-
-[outside]
-PRINT "Outside"
-
-' GOTO [outside] from inside function would cause ERROR:
-' "GOTO cannot jump outside function"
 ```
