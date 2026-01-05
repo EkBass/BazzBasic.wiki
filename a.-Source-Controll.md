@@ -4,8 +4,8 @@ BazzBasic takes a single filename as a parameter and extracts the code contained
 
 ## INCLUDE
 
-- Code inherited from another file via _INCLUDE _is read at the exact point in the file where the _INCLUDE _is.
-- Basically you could say, that the line where _INCLUDE _was called is replaced by the data from other file.
+- Code inherited from another file via INCLUDE is read at the exact point in the file where the INCLUDE is.
+- Basically you could say, that the line where INCLUDE was called is replaced by the data from other file.
 
 ### test.bas
 
