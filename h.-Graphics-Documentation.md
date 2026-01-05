@@ -94,15 +94,14 @@ z: 0 returns character, 1 foreground color and 2 background color
 ```basic
 CLS
 COLOR 11, 1
-PRINT "987654321"
-PRINT "ABCDEFGHI"
-COLOR 1, 11
 PRINT "abcdefghi"
+PRINT "ABCDEFGHI"
+COLOR 1, 9
+PRINT "987654321"
 COLOR 15, 0
-' We use CHR to print the character, not ASCII-code
-PRINT "Third char on first row is: " + CHR(GETCONSOLE(3, 1, 0))
-PRINT "Fifth char color on second row is: "  + GETCONSOLE(5, 2, 1)
-PRINT "First char background color on third row is: " + GETCONSOLE(1, 3,2)
+PRINT "Third char on first row is: " + CHR(GETCONSOLE(3, 1, 0)) ' Output: c
+PRINT "Fifth char color on second row is: "  + GETCONSOLE(5, 2, 1) ' Output: 11
+PRINT "First char background color on third row is: " + GETCONSOLE(1,3,2) ' Output: 9
 ```
 ### SCREENLOCK
 Control when graphics are displayed to prevent flickering.
