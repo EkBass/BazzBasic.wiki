@@ -99,6 +99,7 @@ PRINT "ABCDEFGHI"
 COLOR 1, 9
 PRINT "987654321"
 COLOR 15, 0
+' Lets use CHR to translate ASCII-code as character
 PRINT "Third char on first row is: " + CHR(GETCONSOLE(3, 1, 0)) ' Output: c
 PRINT "Fifth char color on second row is: "  + GETCONSOLE(5, 2, 1) ' Output: 11
 PRINT "First char background color on third row is: " + GETCONSOLE(1,3,2) ' Output: 9
