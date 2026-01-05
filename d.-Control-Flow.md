@@ -207,6 +207,11 @@ END
 [level2]
     PRINT "Level 2"
     RETURN
+    
+' Output:
+' Level 1
+' Level 2
+' Back to Level 1
 ```
 
 ### Variables as GOTO/GOSUB pointers
@@ -232,7 +237,7 @@ PRINT "[jump]"
 RETURN
 ```
 
-```batch
+```text
 [start]
 [jump]
 Ending line
