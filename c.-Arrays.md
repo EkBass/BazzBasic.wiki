@@ -124,6 +124,24 @@ DELKEY cache$("temp")
 PRINT HASKEY(cache$("temp"))  ' Output: 0
 ```
 
+### DELARRAY - Remove Entire Array
+
+Removes the entire array and all its elements:
+
+```basic
+DIM arr$
+arr$("name") = "Test"
+arr$(0) = "Zero"
+
+PRINT LEN(arr$())             ' Output: 2
+
+DELARRAY arr$
+
+' Array no longer exists, can be re-declared
+DIM arr$
+PRINT LEN(arr$())             ' Output: 0
+```
+
 ## Practical Examples
 
 ### Pass values to user-defined functions
