@@ -62,7 +62,7 @@ Checks whether a file exists at the specified path.
 
 **Syntax:**
 ```basic
-exists# = FileExists("path/to/file.txt")
+LET exists# = FileExists("path/to/file.txt")
 ```
 
 **Example:**
@@ -97,9 +97,9 @@ FileWrite filepath$, content$
 
 **Example:**
 ```basic
-LET score# = 12345
+LET score$ = 12345
 LET playerName$ = "Alice"
-LET saveData$ = playerName$ + "\n" + STR(score#)
+LET saveData$ = playerName$ + "\n" + STR(score$)
 FileWrite "savegame.txt", saveData$
 PRINT "Game saved!"
 ```
@@ -196,8 +196,8 @@ BazzBasic provides a `ROOT#` constant containing the program's base directory pa
 PRINT "Program root: "; ROOT#
 
 REM Build absolute paths
-LET savePath$ = ROOT# + "/saves/game1.txt"
-FileWrite savePath$, "Player data"
+LET savePath# = ROOT# + "/saves/game1.txt"
+FileWrite savePath#, "Player data"
 ```
 
 **Use Cases:**
@@ -219,14 +219,13 @@ PRINT "=== Highscore Demo ==="
 PRINT ""
 
 LET scoreFile$ = "highscore.txt"
-LET currentScore# = 0
-LET highScore# = 0
+LET currentScore$
 
 REM Load existing highscore
 IF FileExists(scoreFile$) = 1 THEN
     LET scoreData$ = FileRead(scoreFile$)
-    highScore# = VAL(scoreData$)
-    PRINT "Current highscore: "; highScore#
+    LET highScore# = VAL(scoreData$)
+    PRINT "Current highscore: "; highScore$
 ELSE
     PRINT "No previous highscore found"
 ENDIF
@@ -234,15 +233,15 @@ ENDIF
 PRINT ""
 PRINT "Play the game..."
 REM Simulate gameplay
-currentScore# = RND * 10000
+currentScore$ = RND(10000)
 
-PRINT "Your score: "; currentScore#
+PRINT "Your score: "; currentScore$
 PRINT ""
 
 REM Check if new highscore
-IF currentScore# > highScore# THEN
+IF currentScore$ > highScore# THEN
     PRINT "NEW HIGHSCORE!"
-    FileWrite scoreFile$, STR(currentScore#)
+    FileWrite scoreFile$, STR(currentScore$)
     PRINT "Highscore saved!"
 ELSE
     PRINT "Better luck next time!"
@@ -353,9 +352,9 @@ LET saveFile$ = "savegame.dat"
 
 REM Game state variables
 LET playerName$ = "Hero"
-LET playerLevel# = 5
-LET playerHealth# = 85
-LET playerGold# = 1250
+LET playerLevel$ = 5
+LET playerHealth$ = 85
+LET playerGold$ = 1250
 LET currentMap$ = "dungeon_2"
 
 REM === SAVE GAME ===
@@ -364,9 +363,9 @@ PRINT "Saving game..."
 REM Build save data string (simple format)
 LET saveData$ = ""
 saveData$ = saveData$ + playerName$ + "\n"
-saveData$ = saveData$ + STR(playerLevel#) + "\n"
-saveData$ = saveData$ + STR(playerHealth#) + "\n"
-saveData$ = saveData$ + STR(playerGold#) + "\n"
+saveData$ = saveData$ + STR(playerLevel$) + "\n"
+saveData$ = saveData$ + STR(playerHealth$) + "\n"
+saveData$ = saveData$ + STR(playerGold$) + "\n"
 saveData$ = saveData$ + currentMap$ + "\n"
 
 FileWrite saveFile$, saveData$
@@ -427,7 +426,7 @@ END
 
 1. **Check File Existence Before Reading**
    ```basic
-   IF FileExists("data.txt") = 1 THEN
+   IF FileExists("data.txt") = TRUE THEN
        LET data$ = FileRead("data.txt")
    ELSE
        LET data$ = ""  REM Default value
@@ -506,8 +505,8 @@ FileAppend "log.txt", timestamp$ + ": " + message$ + "\n"
 
 ### Multiple Save Slots
 ```basic
-LET slot# = 1
-LET filename$ = "save" + STR(slot#) + ".dat"
+LET slot$ = 1
+LET filename$ = "save" + STR(slot$) + ".dat"
 FileWrite filename$, data$
 ```
 
