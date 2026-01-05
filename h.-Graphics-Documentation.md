@@ -417,10 +417,10 @@ ENDIF
 
 ### Example 1: Rotating Shapes
 
-[RotatingShapesDemo.bas](https://github.com/EkBass/BazzBasic/blob/main/examples/RotatingShapesDemo.bas)
+[RotatingShapesDemo.bas](https://github.com/EkBass/BazzBasic/blob/main/Examples/RotatingShapesDemo.bas)
 
 ### Example 2: Bouncing Ball
-[BouncingBall.bas](https://github.com/EkBass/BazzBasic/blob/main/examples/BouncingBall.bas)
+[BouncingBall.bas](https://github.com/EkBass/BazzBasic/blob/main/Examples/BouncingBall.bas)
 
 
 ## Performance Tips
