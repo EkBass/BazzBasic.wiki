@@ -78,7 +78,7 @@ COLOR 15, 0         ' White on black (default)
 | 7 | Light Gray | 15 | White |
 
 ### GETCONSOLE
-GETCONSOLE(x, y, z) is meant to be used on console only.  
+GETCONSOLE(row, col, type) is meant to be used on console only.  
 It can be used to read the character, font color or background color in a certain place on the console screen.
 
 GETCONSOLE returns an integer.  
@@ -87,9 +87,9 @@ GETCONSOLE returns an integer.
 
 ####  Parameters
 GETCONSOLE(x, y, z)  
-x: Position on the x-axis  
-y: position on the y-axis  
-z: 0 returns character, 1 foreground color and 2 background color  
+row: row
+col: col
+type: 0 returns character, 1 foreground color and 2 background color  
 
 ```basic
 CLS
@@ -100,10 +100,11 @@ COLOR 1, 9
 PRINT "987654321"
 COLOR 15, 0
 ' Lets use CHR to translate ASCII-code as character
-PRINT "Third char on first row is: " + CHR(GETCONSOLE(3, 1, 0)) ' Output: c
-PRINT "Fifth char color on second row is: "  + GETCONSOLE(5, 2, 1) ' Output: 11
-PRINT "First char background color on third row is: " + GETCONSOLE(1,3,2) ' Output: 9
+PRINT "Row 2, col 5 char is: " + CHR(GETCONSOLE(2, 5, 0)) ' Output: E
+PRINT "Row 1, col 2 foreground color is: "  + GETCONSOLE(1, 2, 1) ' Output: 11
+PRINT "Row 1, col 3 background color is:" + GETCONSOLE(1,3,2) ' Output: 1
 ```
+
 ### SCREENLOCK
 Control when graphics are displayed to prevent flickering.
 ```basic
