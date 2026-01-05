@@ -17,11 +17,6 @@ _Binary file includes ALL dependencies_
 
 See source at [github](https://github.com/EkBass/BazzBasic) or download binary from [Google Drive](https://drive.google.com/drive/folders/1vlOtfd6COIowDwRcK4IprBMPK1uCU3U7?usp=sharing)
 
-## SDL2.dll
-
-If your BazzBasic program uses graphic features, the SDL2.dll file must be in the same directory.  
-This does not apply to programs running on the console.
-
 ## Main functionalities
 
 ### User-Defined Functions
@@ -43,6 +38,8 @@ PRINT FN factorial$(10) ' Output: 3628800
 
 BazzBasic already offers a reasonable sampling of SDL2 features and I intend to add more.
 
+If your BazzBasic program uses graphic features, the SDL2.dll file must be in the same directory.  
+This does not apply to programs running on the console.  
 [Graphics-Documentation](https://github.com/EkBass/BazzBasic/wiki/h.-Graphics-Documentation)
 
 ### Sounds
