@@ -1,11 +1,13 @@
 ## Math Functions
 
+
 ### ABS(n)
 Returns the absolute value.
 ```basic
 PRINT ABS(1.5)	' 1.5
 PRINT ABS(-1.5)	' 1.5
 ```
+
 
 ### ATAN(n)
 Returns the arc tangent of a number
@@ -14,21 +16,24 @@ PRINT ATAN(1.5)	' 0.982793723247329
 PRINT ATAN(-1.5)	' -0.982793723247329
 ```
 
+
 ### CINT(n)
 The Cint function converts an expression to type Integer.
 ```basic
-PRINT CINT(3.7)     ' Output: 4
-PRINT CINT(3.3)		' Output 3
-PRINT CINT(-3.7)    ' Output: -4
+PRINT CINT(3.7)      ' Output: 4
+PRINT CINT(3.3)		' Output: 3
+PRINT CINT(-3.7)     ' Output: -4
 ```
+
 
 ### CEIL(n)
 Returns the smallest integer that is greater than or equal to a given number
 ```basic
-PRINT CEIL(3.7)     ' Output: 4
-PRINT CEIL(3.3)		' Output 4
-PRINT CEIL(-3.7)    ' Output: -4
+PRINT CEIL(3.7)      ' Output: 4
+PRINT CEIL(3.3)		' Output: 4
+PRINT CEIL(-3.7)     ' Output: -3
 ```
+
 
 ### COS(n)
 Returns the cosine of an angle
@@ -38,12 +43,14 @@ PRINT COS(45)	' Output 0.5253219888177297
 PRINT COS(90)   ' Output: -0.4480736161291701
 ```
 
+
 ### EXP(n)
 Exponential (e^n).
 ```basic
 PRINT EXP(1)        ' Output: 2.718...
 PRINT EXP(0)        ' Output: 1
 ```
+
 
 ### FLOOR(n)
 Rounds down and returns the largest integer
@@ -53,6 +60,7 @@ PRINT FLOOR(1.95)       ' Output: 1
 PRINT FLOOR(300)       ' Output: 300
 ```
 
+
 ### INT(n)
 Returns the integer part (truncates toward zero).
 ```basic
@@ -60,11 +68,13 @@ PRINT INT(3.7)     ' Output: 3
 PRINT INT(-3.7)    ' Output: -3
 ```
 
+
 ### LOG(n)
 Natural logarithm (base e).
 ```basic
 PRINT LOG(2.718)    ' Output: 0.999896315728952
 ```
+
 
 ### MAX(n, n)
 Return higher one from two numbers
@@ -74,6 +84,7 @@ LET A$ = 9.8
 PRINT MAX(A#, A$)    ' Output: 9.8
 ```
 
+
 ### MIN(n, n)
 Return smaller one from two numbers
 ```basic
@@ -82,6 +93,7 @@ LET A$ = 9.8
 PRINT MIN(A#, A$)    ' Output: 1
 ```
 
+
 ### MOD(n, n)
 Return modulus (remainder) of the two numbers
 ```basic
@@ -89,12 +101,14 @@ PRINT MOD(10, 3)    ' Output: 1
 PRINT MOD(100, 20)	' Output: 0
 ```
 
+
 ### POW(n, n)
 Return a number raised to the power of another number
 ```basic
 PRINT POW(3, 3)    	' Output: 27
 PRINT POW(2, 2)		' Output: 4
 ```
+
 
 ### RND(n)
 Returns a random integer from 0 to n-1.
@@ -106,13 +120,15 @@ PRINT RND(100)     ' Output: 0-99
 LET dice$ = RND(6) + 1
 ```
 
+
 ### ROUND(n)
 Rounds a number according to standard rules
 ```basic
 PRINT ROUND(1.1)    ' Output: 1
-PRINT ROUND(1.5)	' Output 2
-PRINT ROUND(1.9)   ' Output: 2
+PRINT ROUND(1.5)	   ' Output: 2
+PRINT ROUND(1.9)    ' Output: 2
 ```
+
 
 ### SGN(n)
 Returns the sign: -1, 0, or 1.
@@ -122,6 +138,7 @@ PRINT SGN(0)       ' Output: 0
 PRINT SGN(5)       ' Output: 1
 ```
 
+
 ### SIN(n)
 Returns the sine of a number
 ```basic
@@ -129,6 +146,7 @@ PRINT SIN(-5)      ' Output: 0.9589242746631385
 PRINT SIN(0)       ' Output: 0
 PRINT SIN(5)       ' Output: -0.9589242746631385
 ```
+
 
 ### SQR(n)
 Returns the square root.
@@ -138,6 +156,7 @@ PRINT SQR(5)       ' Output: 2.23606797749979
 PRINT SQR(9)       ' Output: 3
 ```
 
+
 ### TAN(n)
 Returns the tangent of the given angle
 ```basic
@@ -145,6 +164,7 @@ PRINT TAN(0)      ' Output: 0
 PRINT TAN(5)       ' Output: -3.380515006246586
 PRINT TAN(9)       ' Output: -0.45231565944180985
 ```
+
 
 ## String Functions
 
@@ -160,8 +180,8 @@ PRINT ASC("Hello")  ' Output: 72 (H)
 ### CHR(n)
 Returns character for ASCII code.
 ```basic
-PRINT CHR$(65)      ' Output: A
-PRINT CHR$(10)      ' Output: (newline)
+PRINT CHR(65)      ' Output: A
+PRINT CHR(10)      ' Output: (newline)
 ```
 
 
@@ -181,17 +201,17 @@ PRINT INVERT("Hello World")      ' Output: dlroW olleH
 ```
 
 
-### LCASE$(s$)
+### LCASE(s$)
 Converts to lowercase.
 ```basic
-PRINT LCASE$("Hello")  ' Output: hello
+PRINT LCASE("Hello")  ' Output: hello
 ```
 
 
 ### LEFT(s$, n)
 Returns first n characters.
 ```basic
-PRINT LEFT$("Hello World", 5)  ' Output: Hello
+PRINT LEFT("Hello World", 5)  ' Output: Hello
 ```
 
 
@@ -213,9 +233,9 @@ PRINT LTRIM("        Hello World") ' Output: Hello World
 ### MID(s$, start) or MID(s$, start, length)
 Returns substring starting at position (1-based).
 ```basic
-PRINT MID$("Hello World", 7)     ' Output: World
-PRINT MID$("Hello World", 7, 3)  ' Output: Wor
-PRINT MID$("Hello World", 1, 5)  ' Output: Hello
+PRINT MID("Hello World", 7)     ' Output: World
+PRINT MID("Hello World", 7, 3)  ' Output: Wor
+PRINT MID("Hello World", 1, 5)  ' Output: Hello
 ```
 
 
@@ -252,6 +272,7 @@ a$ = RTRIM(a$)
 PRINT a$ + b$ ' Output: FooBar
 ```
 
+
 ### SPLIT(s$, a$, b$)
 Splits string in to array according seperator
 ```basic
@@ -267,16 +288,16 @@ PRINT parts$(2)  ' "orange"
 
 ### SRAND(n)
 Returns random string lenght of <n> from allowed chars.
-
-**Allowed chars:**  *ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456780-_*
+**Allowed chars:**  *ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456780_*
 ```basic
-PRINT SRAND(10)  ' Output example: noAR1S-Qw§
+PRINT SRAND(10)  ' Output example: noAR1S-Qw1
 ```
+
 
 ### STR(n)
 Converts number to string.
 ```basic
-LET s$ = STR$(42)
+LET s$ = STR(42)
 PRINT "Value: " + s$  ' Output: Value: 42
 ```
 
@@ -330,6 +351,37 @@ data$("name") = "Alice"
 PRINT HASKEY(data$("name"))   ' Output: 1
 PRINT HASKEY(data$("age"))    ' Output: 0
 ```
+
+
+### DELKEY - Remove Element
+Removes an element from the array:
+
+```basic
+DIM cache$
+cache$("temp") = "value"
+PRINT HASKEY(cache$("temp"))  ' Output: 1
+
+DELKEY cache$("temp")
+PRINT HASKEY(cache$("temp"))  ' Output: 0
+```
+
+
+### DELARRAY - Remove Entire Array
+Removes the entire array and all its elements:
+```basic
+DIM arr$
+arr$("name") = "Test"
+arr$(0) = "Zero"
+
+PRINT LEN(arr$())             ' Output: 2
+
+DELARRAY arr$
+
+' Array no longer exists, can be re-declared
+DIM arr$
+PRINT LEN(arr$())             ' Output: 0
+```
+
 
 ## Input Functions
 
