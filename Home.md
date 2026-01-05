@@ -1,6 +1,5 @@
-<p align="center">
-![BazzBasic logo"](https://github.com/EkBass/BazzBasic/blob/main/img/bazzbasic-colors-small.png))
-</p>
+![BazzBasic logo"](https://github.com/EkBass/BazzBasic/blob/main/img/bazzbasic-colors-small.png)
+
 # BazzBasic
 
 BazzBasic is a BASIC interpreter built to work with the .NET10 Framework.
