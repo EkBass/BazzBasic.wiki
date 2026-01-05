@@ -132,7 +132,7 @@ LET 1player$    ' Starts with number
 
 ## Scope
 
-All variables and constants are global. There is no block scope:
+Variables initialized within the main code belong to the same scope.
 
 ```basic
 IF 1 = 1 THEN
@@ -141,4 +141,21 @@ END IF
 PRINT x$                 ' Output: 10 (x$ is still accessible)
 ```
 
-Exception: User defined function parameters are local to the function. See [[User-Defined Functions]].
+Variables initialized and modified in user-defined functions do not belong to the same scope.
+```basic
+LET a$ = 1
+LET b$ = 100      ' Global variable
+LET C# = "Foo"            ' Global vonstant
+
+DEF FN test$(a$)           ' Parameter a$ is initialized as local
+    LET b$ = 2             ' Local b$ (separate from global b$)
+    PRINT b$               ' Output: 2
+    PRINT C#               ' Output: Foo
+    a$ = a$ * b$           ' Uses local a$ (100) and local b$ (2)
+    RETURN a$              ' Returns 200
+END DEF
+
+PRINT FN test$(b$)         ' Output: 200
+PRINT a$                   ' Output: 1
+PRINT b$                   ' Output: 100
+```
