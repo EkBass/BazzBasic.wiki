@@ -74,10 +74,10 @@ To create a test BMP for the demo:
 5. Save as "test.bmp"
 
 ## Current Limitations
-
 - **BMP only**: Currently only supports .BMP files (uncompressed)
 - **No transparency**: BMP format doesn't support alpha channel
 - **Memory**: Images consume more memory than primitive shapes
+- **Color depth**: 24-bit BMP recommended
 
 ## Future Enhancements
 
