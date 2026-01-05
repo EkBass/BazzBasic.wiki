@@ -50,7 +50,7 @@ BazzBasic includes a comprehensive sound system built on NAudio, supporting audi
 
 With the INCLUDE function, you can split the source code into different files and folders.
 
-[Source-Control](https://github.com/EkBass/BazzBasic/wiki/a.-Source-Control)
+[Source-Control](https://github.com/EkBass/BazzBasic/wiki/a.-Source-Controll)
 
 ### Arrays
 
