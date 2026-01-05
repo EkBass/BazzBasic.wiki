@@ -4,16 +4,10 @@ Variables store values that can change during program execution. All variable na
 
 ### Declaration
 
-**Variables must be declared with `LET` before they can be used**:
-
-```basic
-BazzBasic variables are not typed, but work the same way as in JavaScript, for example.
-
-However, variables and constants must be initialized before they are used.
-
-A variable needs the suffix '$'.
-
-A constant needs the suffix '#'
+- Variables must be declared with `LET` before they can be used
+- BazzBasic variables are not typed, but work the same way as in JavaScript, for example.
+- A variable needs the suffix '$'.
+- A constant needs the suffix '#'
 
 ```basic
 LET a$, b$, a# = 3.14 ' a$ & b$ just initialized, a# got value 3.14
@@ -158,10 +152,10 @@ PRINT x$                 ' Output: 10 (x$ is still accessible)
 Variables initialized and modified in user-defined functions do not belong to the same scope.
 ```basic
 LET a$ = 1
-LET b$ = 100      ' Global variable
+LET b$ = 100              ' Global variable
 LET C# = "Foo"            ' Global vonstant
 
-DEF FN test$(a$)           ' Parameter a$ is initialized as local
+DEF FN test$(a$)           ' Local oarameter a$ is initialized here
     LET b$ = 2             ' Local b$ (separate from global b$)
     PRINT b$               ' Output: 2
     PRINT C#               ' Output: Foo
