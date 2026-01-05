@@ -10,11 +10,17 @@ It supports many of the features of BASIC interpreters from the 80s, but also of
 **Current version:** 0.4  
 **Platform:** win x64  
 **Zip archive size:** 31.7Mb  
+**License:** MIT  
 _Binary file includes ALL dependencies_
 
 ### Source or binary
 
 See source at [github](https://github.com/EkBass/BazzBasic) or download binary from [Google Drive](https://drive.google.com/file/d/1mxW3JG2y7whF0dtz6ho4gTrs7SaGlc-Z/view?usp=drive_link)
+
+## SDL2.dll
+
+If your BazzBasic program uses graphic features, the SDL2.dll file must be in the same directory.  
+This does not apply to programs running on the console.
 
 ## Main functionalities
 
