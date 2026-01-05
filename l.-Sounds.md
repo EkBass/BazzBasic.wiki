@@ -26,14 +26,18 @@ Loads a sound file from disk and returns a unique sound ID string.
 
 **Syntax:**
 ```basic
-soundId$ = LOADSOUND("path/to/sound.wav")
+LET soundId$ = LOADSOUND("path/to/sound.wav")
+' or
+LET soundId$ = LOADSOUND("path\\to\\sound.wav")
 ```
+
+**Note:** If you use "\", you must use it as double "\\" since it is also a escape character
 
 **Example:**
 ```basic
 LET explosion$
-explosion$ = LOADSOUND("C:\sounds\explosion.wav")
-PRINT "Sound loaded with ID: " + explosion$
+explosion$ = LOADSOUND("C:\\sounds\\explosion.wav")
+PRINT "Sound loaded with ID: "; explosion$
 ```
 
 **Notes:**
@@ -186,27 +190,27 @@ PRINT "Loading sounds..."
 
 REM Load all game sounds
 LET jump$, coin$, death$, bgmusic$
-jump$ = LOADSOUND("C:\game_sounds\jump.wav")
-coin$ = LOADSOUND("C:\game_sounds\coin.wav")
-death$ = LOADSOUND("C:\game_sounds\death.wav")
-bgmusic$ = LOADSOUND("C:\game_sounds\music.wav")
+jump$ = LOADSOUND("C:\\game_sounds\\jump.wav")
+coin$ = LOADSOUND("C:\\game_sounds\\coin.wav")
+death$ = LOADSOUND("C:\\game_sounds\\death.wav")
+bgmusic$ = LOADSOUND("C:\\game_sounds\\music.wav")
 
 REM Start background music
 SOUNDREPEAT(bgmusic$)
 
 REM Game variables
-LET score = 0
-LET playing = 1
-LET coins_collected = 0
+LET score$ = 0
+LET playing$ = 1
+LET coins_collected$ = 0
 
 PRINT "Game started! Press SPACE to jump, ESC to quit"
 
 REM Main game loop
-WHILE playing
+WHILE playing$
     LET key$ = INKEY
     
     IF key$ = KEY_ESC# THEN
-        playing = 0
+        playing$ = 0
     ENDIF
     
     IF key$ = KEY_SPACE# THEN
@@ -215,16 +219,16 @@ WHILE playing
     ENDIF
     
     REM Simulate collecting a coin
-    IF RND < 0.01 THEN
-        coins_collected = coins_collected + 1
-        score = score + 10
+    IF RND(100) < 1 THEN
+        coins_collected$ = coins_collected$ + 1
+        score$ = score$ + 10
         SOUNDONCE(coin$)
-        PRINT "Coin collected! Score: " + STR(score)
+        PRINT "Coin collected! Score: "; score$
     ENDIF
     
     REM Simulate game over condition
-    IF coins_collected >= 10 THEN
-        playing = 0
+    IF coins_collected$ >= 10 THEN
+        playing$ = 0
     ENDIF
     
     SLEEP 50
@@ -234,7 +238,7 @@ REM Game over sequence
 SOUNDSTOPALL
 PRINT ""
 PRINT "Game Over!"
-PRINT "Final Score: " + STR(score)
+PRINT "Final Score: "; score$
 SOUNDONCEWAIT(death$)
 PRINT "Thanks for playing!"
 
@@ -327,9 +331,9 @@ END
    ```basic
    REM Load all sounds at startup
    LET sfx_jump$, sfx_coin$, music_bg$
-   sfx_jump$ = LOADSOUND("sfx\jump.wav")
-   sfx_coin$ = LOADSOUND("sfx\coin.wav")
-   music_bg$ = LOADSOUND("music\background.wav")
+   sfx_jump$ = LOADSOUND("sfx\\jump.wav")
+   sfx_coin$ = LOADSOUND("sfx\\coin.wav")
+   music_bg$ = LOADSOUND("music\\background.wav")
    ```
 
 2. **Use Appropriate Playback Modes**
