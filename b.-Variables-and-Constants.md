@@ -7,9 +7,23 @@ Variables store values that can change during program execution. All variable na
 **Variables must be declared with `LET` before they can be used**:
 
 ```basic
-LET name$ = "Alice"
-LET age$ = 30
-LET score$ = 95.5
+BazzBasic variables are not typed, but work the same way as in JavaScript, for example.
+
+However, variables and constants must be initialized before they are used.
+
+A variable needs the suffix '$'.
+
+A constant needs the suffix '#'
+
+```basic
+LET a$, b$, a# = 3.14 ' a$ & b$ just initialized, a# got value 3.14
+a$ = "Foo" ' a$ has now value "Foo"
+b$ = 123 ' b$ has now value 123
+a$ = 321 ' a$ has now value 321
+
+print a$ ' Output: 321
+print b$ ' Output: 123
+print a# ' Output: 3.14
 ```
 
 ### Multiple Declarations
