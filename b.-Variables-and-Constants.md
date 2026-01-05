@@ -1,6 +1,7 @@
 ## Variables
 
-Variables store values that can change during program execution. All variable names must end with **`$`**.
+- Variables store values that can change during program execution.
+- All variable names must end with `$`.
 
 ### Declaration
 
@@ -25,9 +26,9 @@ print a# ' Output: 3.14
 Declare multiple variables on one line:
 
 ```basic
-LET a$, b$, c$           ' All initialized to 0
+LET a$, b$, c$           ' Initialized without value
 LET x$ = 10, y$ = 20     ' With values
-LET name$, count$ = 5    ' name$ = 0, count$ = 5
+LET name$, count$ = 5
 ```
 
 
@@ -87,9 +88,45 @@ MAX# = 200               ' ERROR: Constant requires LET keyword
 LET MAX# = 200           ' ERROR: Constant already defined
 ```
 
+### Comparing variables
+
+A comparison is true if:
+- two string variables are equal
+- two number variables are equal
+- the value of the number in the string variable is the same as the number variable
+
+```basic
+LET a$, b$
+a$ = "123"              ' a$ has now value "123"
+b$ = 123                ' b$ has now value 123
+LET c$ = "321"          ' c$ is now "321"
+
+' Output of this IF...THEN: Same
+IF a$ = b$ then
+	print "Same"
+ELSE
+	print "Different"
+ENDIF
+
+' Output of this IF...THEN: Different
+IF a$ = c$ then
+	print "Same"
+ELSE
+	print "Different"
+ENDIF
+
+c$ = 123
+' Output of this IF...THEN: Same
+IF c$ = b$ then
+	print "Same"
+ELSE
+	print "Different"
+ENDIF
+```
+
 ### Built-in Constants
 
-BazzBasic provides keyboard and mouse constants:
+BazzBasic provides a few automatically initialized constants
 
 **Keyboard:**
 ```basic
@@ -138,6 +175,15 @@ LET score       ' Missing suffix
 LET 1player$    ' Starts with number
 ```
 
+## Errors
+
+In case of error, BazzBasic stops with proper error message.
+
+```basic
+LET a$ = 100 ' ok
+b$ = 200     ' Error at line 2: Undefined variable: B$ (use LET for first assignment)
+```
+
 ## Scope
 
 Variables initialized within the main code belong to the same scope.
@@ -149,13 +195,15 @@ END IF
 PRINT x$                 ' Output: 10 (x$ is still accessible)
 ```
 
-Variables initialized and modified in user-defined functions do not belong to the same scope.
+- Variables initialized and modified in user-defined functions do not belong to the same scope.
+- However, global constants are available.
+
 ```basic
 LET a$ = 1
 LET b$ = 100              ' Global variable
-LET C# = "Foo"            ' Global vonstant
+LET C# = "Foo"            ' Global constant
 
-DEF FN test$(a$)           ' Local oarameter a$ is initialized here
+DEF FN test$(a$)           ' Local parameter a$ is initialized here
     LET b$ = 2             ' Local b$ (separate from global b$)
     PRINT b$               ' Output: 2
     PRINT C#               ' Output: Foo
