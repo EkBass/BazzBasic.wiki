@@ -74,3 +74,11 @@ LET mixed$ = "123"       ' String (quoted)
 ### Tons of classic and modern BASIC features.
 
 Have a look at the [wiki](https://github.com/EkBass/BazzBasic/wiki) or study [example programs](https://github.com/EkBass/BazzBasic/tree/main/Examples)
+
+## BazzBasic size
+
+Currently BazzBasic requires about 70 megabytes + SDL2.dll
+
+_PublishTrimmed=true_ would halve its size, but I won't do it before thorough testing.
+
+It's good to note that BazzBasic includes .NET 10 assemblies during compilation, and even when trimmed, this easily makes the finished BazzBasic interpreter a few tens of megabytes.
