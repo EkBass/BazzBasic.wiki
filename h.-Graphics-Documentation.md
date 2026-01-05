@@ -77,6 +77,33 @@ COLOR 15, 0         ' White on black (default)
 | 6 | Brown | 14 | Yellow |
 | 7 | Light Gray | 15 | White |
 
+### GETCONSOLE
+GETCONSOLE(x, y, z) is meant to be used on console only.  
+It can be used to read the character, font color or background color in a certain place on the console screen.
+
+GETCONSOLE returns an integer.  
+- The color code is restored directly  
+- ASCII character is returned as ASC code  
+
+####  Parameters
+GETCONSOLE(x, y, z)  
+x: Position on the x-axis  
+y: position on the y-axis  
+z: 0 returns character, 1 foreground color and 2 background color  
+
+```basic
+CLS
+COLOR 11, 1
+PRINT "987654321"
+PRINT "ABCDEFGHI"
+COLOR 1, 11
+PRINT "abcdefghi"
+COLOR 15, 0
+' We use CHR to print the character, not ASCII-code
+PRINT "Third char on first row is: " + CHR(GETCONSOLE(3, 1, 0))
+PRINT "Fifth char color on second row is: "  + GETCONSOLE(5, 2, 1)
+PRINT "First char background color on third row is: " + GETCONSOLE(1, 3,2)
+```
 ### SCREENLOCK
 Control when graphics are displayed to prevent flickering.
 ```basic
