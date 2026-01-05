@@ -1,8 +1,15 @@
 Arrays store collections of values. BazzBasic arrays are fully dynamic and support numeric, string, or mixed indexing.
 
-## Declaration
+## Arrays
 
-Arrays must be declared with `DIM` before use:
+- Arrays store values that can change during program execution.
+- All array names must end with `$`.
+
+### Declaration
+
+- Arrays must be declared with `DIM` before they can be used
+- BazzBasic arrays are not typed, but work the same way as in JavaScript, for example.
+- An array needs the suffix '$'.
 
 ```basic
 DIM scores$
@@ -118,6 +125,30 @@ PRINT HASKEY(cache$("temp"))  ' Output: 0
 ```
 
 ## Practical Examples
+
+### Pass values to user-defined functions
+
+Arrays cannot be passed directly to functions. Instead, pass individual elements as values:
+
+```basic
+DIM a$
+a$("name") = "Foo"
+a$("age") = 19
+a$(1) = 1
+
+DEF FN func$(a$, b$, c$)
+    PRINT a$
+    PRINT b$
+    PRINT c$
+    RETURN 0
+END DEF
+
+LET b$ = FN func$(a$("name"), a$("age"), a$(1))
+' Output:
+' Foo
+' 19
+' 1
+```
 
 ### Simple List
 
