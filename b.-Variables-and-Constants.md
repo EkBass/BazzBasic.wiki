@@ -11,7 +11,7 @@
 - A constant needs the suffix '#'
 
 ```basic
-LET a$, b$, a# = 3.14 ' a$ & b$ just initialized, a# got value 3.14
+LET a$, b$, a# = 3.14 ' a$ & b$ just initialized, a# (constant) got value 3.14
 a$ = "Foo" ' a$ has now value "Foo"
 b$ = 123 ' b$ has now value 123
 a$ = 321 ' a$ has now value 321
