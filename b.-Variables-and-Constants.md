@@ -124,6 +124,10 @@ ELSE
 ENDIF
 ```
 
+**Note:** Although 123 and "123" produce TRUE in an IF...THEN comparison, it is best to keep numeric variables as numeric and string variables as string.
+
+A comparison between a numeric and string variable is only made if the data type of the variable contents is not the same. This slows down the comparison process if it is done significantly.
+
 ### Built-in Constants
 
 BazzBasic provides a few automatically initialized constants
