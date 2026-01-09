@@ -55,4 +55,4 @@ PRINT FN ADD$(1, 2)
 
 ## Tip
 
-If you have several of your own functions, write them in their own file and include them in the code using _INCLUDE _right at the beginning of your program.
+If you have several of your own functions, write them in their own file and include them in the code using _INCLUDE_ right at the beginning of your program.
