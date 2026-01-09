@@ -441,3 +441,69 @@ WHILE NOT gameOver$
     IF lives$ = 0 THEN gameOver$ = TRUE
 WEND
 ```
+
+
+## Time Functions
+
+
+### TIME(format$)
+Returns current date/time as a formatted string. Uses .NET DateTime format strings.
+
+```basic
+PRINT TIME()                ' Default: "16:30:45"
+PRINT TIME("HH:mm:ss")      ' "16:30:45"
+PRINT TIME("dd.MM.yyyy")    ' "09.01.2026"
+PRINT TIME("yyyy-MM-dd")    ' "2026-01-09"
+PRINT TIME("dddd")          ' "Friday"
+PRINT TIME("MMMM")          ' "January"
+PRINT TIME("dd MMMM yyyy")  ' "09 January 2026"
+PRINT TIME("HH:mm")         ' "16:30"
+```
+
+**Common format codes:**
+| Code | Description | Example |
+|------|-------------|--------|
+| HH | Hour (00-23) | 16 |
+| mm | Minutes | 30 |
+| ss | Seconds | 45 |
+| dd | Day | 09 |
+| MM | Month (number) | 01 |
+| MMM | Month (short) | Jan |
+| MMMM | Month (full) | January |
+| yy | Year (2 digits) | 26 |
+| yyyy | Year (4 digits) | 2026 |
+| ddd | Weekday (short) | Fri |
+| dddd | Weekday (full) | Friday |
+
+
+### TICKS
+Returns milliseconds elapsed since program started. Useful for timing, animations, and game loops.
+
+```basic
+LET start$ = TICKS
+
+' Do some work
+FOR i$ = 1 TO 10000
+    LET x$ = x$ + 1
+NEXT
+
+LET elapsed$ = TICKS - start$
+PRINT "Time taken: "; elapsed$; " ms"
+```
+
+**Game loop timing example:**
+```basic
+SCREEN 12
+LET lastFrame$ = TICKS
+LET frameTime# = 16  ' ~60 FPS
+
+[gameloop]
+    LET now$ = TICKS
+    IF now$ - lastFrame$ >= frameTime# THEN
+        ' Update game logic here
+        lastFrame$ = now$
+    ENDIF
+    
+    IF INKEY = KEY_ESC# THEN END
+    GOTO [gameloop]
+```
