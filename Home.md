@@ -8,6 +8,10 @@ It supports many of the features of BASIC interpreters from the 80s, but also of
 
 I'm building this project as a hobby, out of a love for 80s BASIC interpreters, and my own joy of learning.
 
+## News and changes
+
+See https://github.com/EkBass/BazzBasic/blob/main/changes.md
+
 ### Version
 
 **Updated:** 9th Jan 2026  
