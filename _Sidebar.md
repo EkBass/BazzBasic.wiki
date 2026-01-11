@@ -17,3 +17,5 @@
 - [User-Defined Functions](User‐Defined‐Functions)
 
 - [Graphics Documentation](Graphics-Documentation)
+
+- [Image Support](Image-Support)
