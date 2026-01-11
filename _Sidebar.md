@@ -13,3 +13,5 @@
 - [Built-in Functions](Built-in-Functions)
 
 - [Input & Output](Input-and-Output)
+
+- [User-Defined Functions](User-Defined-Functions)
