@@ -21,3 +21,5 @@
 - [Image Support](Image-Support)
 
 - [Files Support](File)
+
+- [Sounds](Sounds)
