@@ -57,20 +57,20 @@ This does not apply to programs running on the console.
 
 BazzBasic includes a comprehensive sound system built on NAudio, supporting audio playback with both background and blocking modes.
 
-[Sounds](https://github.com/EkBass/BazzBasic/wiki/l.-Sounds)
+[Sounds](Sounds)
 
 
 ### Source Control
 
 With the INCLUDE function, you can split the source code into different files and folders.
 
-[Source-Control](https://github.com/EkBass/BazzBasic/wiki/a.-Source-Controll)
+[Source-Control](Source-Control)
 
 ### Arrays
 
 BazzBasic arrays are fully dynamic and support numeric, string, or mixed indexing.
 
-[Arrays](https://github.com/EkBass/BazzBasic/wiki/c.-Arrays)
+[Arrays](Arrays)
 
 ### Typeless variables and Constants
 Variables automatically hold either numbers or strings:
@@ -80,7 +80,7 @@ LET num$ = 42            ' Number
 LET text$ = "Hello"      ' String
 LET mixed$ = "123"       ' String (quoted)
 ```
-[Variables-and-Constants](https://github.com/EkBass/BazzBasic/wiki/b.-Variables-and-Constants)
+[Variables-and-Constants](Variables-and-Constants)
 
 ### Tons of classic and modern BASIC features.
 
