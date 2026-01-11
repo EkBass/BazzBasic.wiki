@@ -15,3 +15,5 @@
 - [Input & Output](Input-and-Output)
 
 - [User-Defined Functions](User‐Defined‐Functions)
+
+- [Graphics Documentation](Graphics-Documentation)
