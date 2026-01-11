@@ -23,3 +23,5 @@
 - [Files Support](File)
 
 - [Sounds](Sounds)
+
+- [Extras](https://github.com/EkBass/BazzBasic/tree/main/extras)
