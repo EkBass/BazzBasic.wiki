@@ -20,4 +20,4 @@
 
 - [Image Support](Image-Support)
 
-- [Files Support](Files)
+- [Files Support](File)
