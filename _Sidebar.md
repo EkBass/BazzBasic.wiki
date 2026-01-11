@@ -19,3 +19,5 @@
 - [Graphics Documentation](Graphics-Documentation)
 
 - [Image Support](Image-Support)
+
+- [Files Support](Files)
