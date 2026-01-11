@@ -17,7 +17,7 @@ See https://github.com/EkBass/BazzBasic/blob/main/changes.md
 
 ### Version
 
-**Updated:** 10th Jan 2026  
+**Updated:** 9th Jan 2026  
 **Current version:** 0.5  
 **Platform:** win x64  
 **Zip archive size:** 32Mb
