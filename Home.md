@@ -51,7 +51,7 @@ BazzBasic already offers a reasonable sampling of SDL2 features and I intend to 
 
 If your BazzBasic program uses graphic features, the SDL2.dll file must be in the same directory.  
 This does not apply to programs running on the console.  
-[Graphics-Documentation](https://github.com/EkBass/BazzBasic/wiki/h.-Graphics-Documentation)
+[Graphics-Documentation](Graphics-Documentation)
 
 ### Sounds
 
