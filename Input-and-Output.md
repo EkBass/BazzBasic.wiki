@@ -173,7 +173,7 @@ LET k$
 | KEY_F1# - KEY_F12# | 315-324, 389-390 | Function keys |
 
 ## See also
-Following functionalities are explained at [github.com/EkBass/BazzBasic/wiki/h.-Graphics-Documentation](https://github.com/EkBass/BazzBasic/wiki/h.-Graphics-Documentation)
+Following functionalities are explained at [Graphics-Documentation](Graphics-Documentation)
 
 ### CLS
 Clear the screen
