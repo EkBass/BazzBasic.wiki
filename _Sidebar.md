@@ -2,6 +2,8 @@
 
 - [Home](home)
 
+- [Download binary](Download-binaries)
+
 - [Source control](Source-Control)
 
 - [Variables & Constants](Variables-and-Constants)
