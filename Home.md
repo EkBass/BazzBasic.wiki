@@ -15,15 +15,6 @@ This is my view, not a call to argue.
 
 See https://github.com/EkBass/BazzBasic/blob/main/changes.md
 
-### Version
-
-**Updated:** 9th Jan 2026  
-**Current version:** 0.5  
-**Platform:** win x64  
-**Zip archive size:** 32Mb
-**License:** MIT  
-_Binary file includes ALL dependencies except SDL2_
-
 ### Source or binary
 
 See source at [github](https://github.com/EkBass/BazzBasic) or download binary from [Google Drive](https://drive.google.com/drive/folders/1vlOtfd6COIowDwRcK4IprBMPK1uCU3U7?usp=sharing)
