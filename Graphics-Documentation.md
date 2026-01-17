@@ -35,7 +35,7 @@ Clear entire screen to background color.
 **Note:** See performance tips for graphics
 ```basic
 CLS                 ' Clear screen
-COLOR 1, 0          ' Set blue background
+COLOR 0, 1          ' Set blue background
 CLS                 ' Clear to blue
 ```
 
