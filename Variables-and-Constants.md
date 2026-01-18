@@ -1,19 +1,29 @@
-## Variables
+## Variables & Constants
 
 - Variables store values that can change during program execution.
+- Constants store value that can not be changed during execution
+- 
 
 ### Declaration
 
-- Variables must be declared with `LET` before they can be used
+- Variables and constants must be declared with `LET` before they can be used
 - BazzBasic variables are not typed, but work the same way as in JavaScript, for example.
-- A variable needs the suffix '$'.
-- A constant needs the suffix '#'
+- A variable needs the suffix *'$'.*
+- A constant needs the suffix *'#'*
 
 ```basic
+' Basic init for variables
 LET a$ = "Foo"
 PRINT a$ ' Output: "Foo"
 LET b$ = 1
 PRINT b$ ' Output: 1
+```
+
+```basic
+' Basic init for constants'
+LET PI# = 3.14159
+LET MAX_PLAYERS# = 4
+LET GAME_TITLE# = "Space Invaders"
 ```
 
 ```basic
@@ -33,7 +43,7 @@ PRINT a$ ' Output: Foo
 ```
 
 ```basic
-' Math with variables
+' Math with variables and multiple inits in single line
 LET a$ = 1, b$ = 2
 LET c$ = a$ + b$
 LET MyConst# = c$ * b$
@@ -46,6 +56,15 @@ a$ = 1 ' error: a$ not initialized
 LET b# = 1
 b# = b# + 3 ' error: Constant b# had value 1 when initialized, not allowed to change anymore
 ```
+
+```basic
+' If you want just to init var and not give value yet
+LET a$ ' declares variable
+a$ = 1 ' inits value 1 to variable
+
+LET b# ' works, but is a bit stupid since now b# is constant with value of nothing
+```
+
 
 ### Multiple Declarations
 
@@ -71,17 +90,6 @@ FOR i$ = 1 TO 10
 NEXT
 ```
 
-### Assignment
-
-After declaration, you can change the value without `LET`:
-
-```basic
-LET counter$ = 0
-counter$ = counter$ + 1
-counter$ = counter$ + 1
-PRINT counter$           ' Output: 2
-```
-
 ### Data Types
 
 Variables automatically hold either numbers or strings:
@@ -90,28 +98,6 @@ Variables automatically hold either numbers or strings:
 LET num$ = 42            ' Number
 LET text$ = "Hello"      ' String
 LET mixed$ = "123"       ' String (quoted)
-```
-
-## Constants
-
-Constants store values that cannot be changed. All constant names must end with `#`.
-
-### Declaration
-
-```basic
-LET PI# = 3.14159
-LET MAX_PLAYERS# = 4
-LET GAME_TITLE# = "Space Invaders"
-```
-
-### Immutability
-
-Constants cannot be modified after declaration:
-
-```basic
-LET MAX# = 100
-MAX# = 200               ' ERROR: Constant requires LET keyword
-LET MAX# = 200           ' ERROR: Constant already defined
 ```
 
 ### Comparing variables
