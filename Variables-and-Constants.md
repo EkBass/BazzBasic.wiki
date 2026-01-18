@@ -10,14 +10,41 @@
 - A constant needs the suffix '#'
 
 ```basic
-LET a$, b$, a# = 3.14 ' a$ & b$ just initialized, a# (constant) got value 3.14
-a$ = "Foo" ' a$ has now value "Foo"
-b$ = 123 ' b$ has now value 123
-a$ = 321 ' a$ has now value 321
+LET a$ = "Foo"
+PRINT a$ ' Output: "Foo"
+LET b$ = 1
+PRINT b$ ' Output: 1
+```
 
-print a$ ' Output: 321
-print b$ ' Output: 123
-print a# ' Output: 3.14
+```basic
+' Once variable is initialized, you do not need "LET" anymore
+LET a$ = 1
+a$ = 3
+PRINT a$ ' Output: 3
+```
+
+```basic
+' Variable stores either a number or a text.
+' It is ok to change the type of data.
+LET a$ = 1
+PRINT a$ ' Output: 1
+a$ = "Foo"
+PRINT a$ ' Output: Foo
+```
+
+```basic
+' Math with variables
+LET a$ = 1, b$ = 2
+LET c$ = a$ + b$
+LET MyConst# = c$ * b$
+```
+
+```basic
+' Some errors
+a$ = 1 ' error: a$ not initialized
+
+LET b# = 1
+b# = b# + 3 ' error: Constant b# had value 1 when initialized, not allowed to change anymore
 ```
 
 ### Multiple Declarations
