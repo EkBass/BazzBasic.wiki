@@ -2,7 +2,7 @@
 
 - [Home](home)
 
-- [Download binary](Download-binaries)
+- [Download](Download)
 
 - [Source control](Source-Control)
 
