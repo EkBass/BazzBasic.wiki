@@ -1,7 +1,6 @@
 ## Variables
 
 - Variables store values that can change during program execution.
-- All variable names must end with `$`.
 
 ### Declaration
 
