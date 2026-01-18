@@ -1,3 +1,17 @@
+# Changes
+
+User wiki is moved to https://ekbass.github.io/BazzBasic/manual/
+
+Purpose is that this wiki becomes for development purposes.
+
+
+
+
+
+
+
+
+
 # BazzBasic
 
 BazzBasic is a BASIC interpreter built to work with the .NET10 Framework.
